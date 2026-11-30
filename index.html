@@ -982,7 +982,7 @@ canvasEl.addEventListener('pointermove', e => {
   if (drag && Math.abs(e.clientX - drag.x) > 8) { canvasEl.style.cursor = 'grabbing'; hideTip(); return; }
   const it = pick(e); setHover(it);
   clearTimeout(dwell); if (it && it.userData.key === 'computer' && cur === 2 && !tw) { clearTimeout(dwell); enterScreen(); };
-  if (it) { const k = it.userData.key; const t = P[k] && k !== 'music' ? P[k].n + '  \u00b7  ' + P[k].tip : (k === 'music' ? 'music  \u00b7  ' + it.userData.label : it.userData.label); tip.textContent = t; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.style.opacity = 1; }
+  if (it && !screenMode) { const k = it.userData.key; const t = P[k] && k !== 'music' ? P[k].n + '  \u00b7  ' + P[k].tip : (k === 'music' ? 'music  \u00b7  ' + it.userData.label : it.userData.label); tip.textContent = t; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.style.opacity = 1; }
 });
 canvasEl.addEventListener('pointerleave', () => setHover(null));
 canvasEl.addEventListener('click', e => {
