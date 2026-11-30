@@ -516,13 +516,14 @@ window.addEventListener('resize',fit);fit();
 /* tooltip */
 var tip=$('#tip');
 function hideTip(){tip.style.opacity=0}
-document.addEventListener('pointermove',function(e){
+function onmv(e){
  var it=e.target.closest&&e.target.closest('.item');
  if(!it){hideTip();return}
  var k=it.dataset.open,t=it.dataset.label;
  if(k&&P[k])t=P[k].n+'  \u00b7  '+P[k].tip;
  tip.textContent=t||'';tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.style.opacity=1;
-});
+}
+document.addEventListener('mousemove',onmv);document.addEventListener('pointermove',onmv);document.addEventListener('mouseover',onmv);
 /* panel */
 var panel=$('#panel'),pb=$('#panelbody');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
