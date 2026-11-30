@@ -541,6 +541,7 @@ async function boot(){
   const baseTex = new THREE.CanvasTexture(baseC), revealTex = new THREE.CanvasTexture(revealC);
   [baseTex, revealTex].forEach(t => { t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; });
 
+  let riseStarted = false, sweepStarted = false, pendingRise = false;
   function sizeLayers(){
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(hero.clientWidth * dpr), h = Math.round(hero.clientHeight * dpr);
@@ -608,7 +609,6 @@ async function boot(){
     blit(splatMat, dye.write); dye.swap();
   }
   const intro = { t:0, active:false, lastX:0.5, lastY:0.5 };
-  let riseStarted = false, sweepStarted = false, pendingRise = false;
   function startSweep(){
     if (sweepStarted) return; sweepStarted = true;
     if (!pointer.interacted) { intro.t = 0; intro.active = true; }
