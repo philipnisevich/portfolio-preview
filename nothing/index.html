@@ -473,9 +473,19 @@ async function boot(){
     r.globalAlpha = 0.92;
     r.drawImage(pcb, (w-dw)/2, (h-dh)/2, dw, dh);
     r.globalAlpha = 1;
-    r.globalCompositeOperation = 'destination-in';
-    drawName(r, w, h, '#ffffff');
-    r.globalCompositeOperation = 'source-over';
+    // clip the photo to the name on the CPU (canvas composite ops are flaky on some rasterizers)
+    const maskC = document.createElement('canvas');
+    maskC.width = w; maskC.height = h;
+    drawName(maskC.getContext('2d'), w, h, '#ffffff');
+    const md = maskC.getContext('2d').getImageData(0, 0, w, h).data;
+    let maskPx = 0;
+    for (let i = 3; i < md.length; i += 4) if (md[i] > 10) maskPx++;
+    if (maskPx > 0) {
+      const imgD = r.getImageData(0, 0, w, h);
+      const rp = imgD.data;
+      for (let i = 0; i < rp.length; i += 4) rp[i + 3] = (rp[i + 3] * md[i + 3] + 127) / 255 | 0;
+      r.putImageData(imgD, 0, 0);
+    }
     baseTex.needsUpdate = revealTex.needsUpdate = true;
   }
   sizeLayers();
