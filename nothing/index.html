@@ -7,44 +7,78 @@
 <meta name="description" content="Philip Nisevich — software & embedded systems. Agents, hardware, and the wiring in between.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;850&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;850&family=Rubik:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f2ec; --ink:#101010; --inv:#0c0c0d; --inv-ink:#f4f2ec;
-  --mono:'Space Mono',ui-monospace,monospace; --grot:'Inter Tight',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace; --grot:'Inter Tight',system-ui,sans-serif;
+  --wm:'Rubik',system-ui,sans-serif; --wipe:#e7e5df;
   --pad:clamp(20px,5vw,72px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--grot);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 img{display:block;max-width:100%}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 
-/* top bar */
-#topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
-  padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
-#topbar .logo{font-weight:850;font-size:15px;letter-spacing:.02em}
-#menuBtn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;background:none;border:0;color:#fff;cursor:pointer;text-transform:uppercase}
+/* loader */
+body.locked{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:1000;background:#0a0a0b;color:#f4f2ec;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;padding:26px var(--pad) 22px}
+#loader .l-top{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.45}
+#lAnim{flex:1;display:flex;align-items:center;justify-content:center}
+#lP,#lDot{font-family:var(--wm);font-weight:800;font-size:clamp(64px,9vw,120px);line-height:1;color:#fff;display:block}
+#lP{mask:linear-gradient(#000,#000)}
+.lmask{display:inline-block;overflow:hidden;vertical-align:bottom}
+.lmask>span{display:inline-block;transform:translateY(115%)}
+#lGap{width:1rem;height:min(20rem,52vw);display:flex;align-items:center;justify-content:center;position:relative}
+#lGap img{position:absolute;width:min(17rem,52vw);height:min(17rem,52vw);object-fit:cover;border-radius:6px;opacity:0}
+#lCount{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.2em;text-align:center}
 
-/* menu overlay */
-#menu{position:fixed;inset:0;z-index:70;background:var(--inv);color:var(--inv-ink);display:flex;flex-direction:column;
-  justify-content:center;padding:0 var(--pad);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
-#menu.open{visibility:visible;opacity:1}
-#menu a{display:block;font-weight:300;font-size:clamp(34px,7vw,84px);line-height:1.08;letter-spacing:-.02em;
-  border-top:1px solid #2a2a2c;padding:14px 0;transition:padding-left .25s}
-#menu a:hover{padding-left:24px;font-style:italic}
-#menu .mono{color:#777;margin-bottom:3vh}
-#menuClose{position:absolute;top:18px;right:var(--pad);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  background:none;border:0;color:#fff;cursor:pointer;text-transform:uppercase}
+/* page wipe transition */
+#wipe{position:fixed;inset:0;z-index:900;background:var(--wipe);transform:translateY(102%);pointer-events:none}
+
+/* hero furniture */
+.hfur{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.hero-in .hfur{opacity:1;transform:none}
+.hero-in .hfur.tl{transition-delay:.45s}
+.hero-in .hfur.bl{transition-delay:.62s}
+.hero-in .hfur.br{transition-delay:.72s}
+.hero-in #scrollHint{transition-delay:.85s}
+.htag{font-weight:500;font-size:15px;line-height:1.35;letter-spacing:-.01em;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#101010;color:#f4f2ec;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  padding:11px 20px;border-radius:999px;pointer-events:auto;transition:opacity .25s}
+.pill:hover{opacity:.72}
+.hlinks{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.hlinks a{pointer-events:auto}
+.hlinks a:hover{opacity:.55}
+.hhint{margin-top:6px;opacity:.62}
+
+/* top bar */
+#topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:18px var(--pad);mix-blend-mode:difference;color:#fff;pointer-events:none}
+#topbar .logo{font-family:var(--wm);font-weight:800;font-size:17px;letter-spacing:.01em;pointer-events:auto}
+.menu-w{position:relative;pointer-events:auto}
+.menu-btn{display:flex;align-items:center;gap:7px;background:none;border:0;color:#fff;cursor:pointer;
+  font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:0}
+.menu-btn svg{width:6px;height:6px;display:block}
+.menu-links-w{position:absolute;top:calc(100% + 10px);right:0;display:flex;flex-direction:column;gap:3px;text-align:right}
+.menu-links-w a{display:block;overflow:hidden;height:0;font-family:var(--mono);font-weight:700;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;line-height:15px;
+  transition:height .5s cubic-bezier(.76,0,.24,1)}
+.menu-links-w a span{display:block;transform:translateY(115%);transition:transform .5s cubic-bezier(.76,0,.24,1)}
+.menu-links-w a:hover{opacity:.55}
+.menu-w.open .menu-links-w a{height:15px}
+.menu-w.open .menu-links-w a span{transform:none}
 
 /* hero */
 #hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #heroStatic{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-#heroStatic h1{font-weight:850;font-size:clamp(44px,12.5vw,220px);line-height:.9;letter-spacing:-.03em}
+#heroStatic h1{font-family:var(--wm);font-weight:800;font-size:clamp(44px,12.5vw,220px);line-height:.9;letter-spacing:-.03em}
 .hlabel{position:absolute;z-index:5;pointer-events:none}
 .hlabel.tl{top:76px;left:var(--pad)}
 .hlabel.bl{bottom:26px;left:var(--pad)}
@@ -136,29 +170,44 @@ img{display:block;max-width:100%}
 </head>
 <body>
 
-<header id="topbar">
-  <a class="logo" href="#hero">PN&prime;</a>
-  <button id="menuBtn" type="button">Menu ::</button>
-</header>
+<div id="wipe"></div>
 
-<nav id="menu" aria-hidden="true">
-  <button id="menuClose" type="button">Close ::</button>
-  <span class="mono">( index )</span>
-  <a href="#about">The idea</a>
-  <a href="#hardware">Hardware</a>
-  <a href="#software">Software</a>
-  <a href="#honors">Honors</a>
-  <a href="#elsewhere">Elsewhere</a>
-  <a href="#contact">Say hi</a>
-</nav>
+<div id="loader" aria-hidden="true">
+  <div class="l-top">Philip Nisevich &mdash; portfolio</div>
+  <div id="lAnim">
+    <span class="lmask"><span id="lP">P</span></span><span id="lGap"></span><span class="lmask"><span id="lDot">.</span></span>
+  </div>
+  <div id="lCount">100</div>
+</div>
+
+<header id="topbar">
+  <a class="logo" href="#hero">P.</a>
+  <div class="menu-w" id="menuW">
+    <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false">MENU <svg viewBox="0 0 6 6" fill="currentColor" aria-hidden="true"><rect y="4" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect width="2" height="2"/><rect x="4" width="2" height="2"/></svg></button>
+    <nav class="menu-links-w" id="menuLinks">
+      <a href="#about"><span>About</span></a>
+      <a href="#hardware"><span>Hardware</span></a>
+      <a href="#software"><span>Software</span></a>
+      <a href="#honors"><span>Honors</span></a>
+      <a href="#elsewhere"><span>Elsewhere</span></a>
+      <a href="#contact"><span>Contact</span></a>
+    </nav>
+  </div>
+</header>
 
 <section id="hero">
   <div id="app"></div>
   <div id="heroStatic"><h1>PHILIP<br>NISEVICH</h1></div>
-  <div class="hlabel tl"><span class="mono">( software &amp; embedded systems )</span></div>
-  <div class="hlabel bl"><span class="mono">Los Gatos, California</span></div>
-  <div class="hlabel br"><span class="mono">Portfolio, v. nothing<br>move the cursor</span></div>
-  <div id="scrollHint"><span class="mono">&darr;</span></div>
+  <div class="hlabel tl hfur">
+    <p class="htag">Software &amp; embedded systems.<br>Agents, boards, and the wiring in&nbsp;between.</p>
+    <a class="pill" href="mailto:philipnisevich@gmail.com">Say hi <span>&nearr;</span></a>
+  </div>
+  <div class="hlabel bl hfur"><span style="font-size:13px">Los Gatos, California</span></div>
+  <div class="hlabel br hfur">
+    <div class="hlinks"><a href="https://github.com/philipnisevich">Github</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/philip-nisevich">Linkedin</a></div>
+    <div class="mono hhint">( move the cursor )</div>
+  </div>
+  <div id="scrollHint" class="hfur"><span class="mono">&darr;</span></div>
 </section>
 
 <section id="about" class="rv">
@@ -344,6 +393,7 @@ img{display:block;max-width:100%}
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 const hero = document.getElementById('hero');
@@ -352,7 +402,7 @@ function fail(){ document.getElementById('heroStatic').style.display='flex'; }
 async function boot(){
   const THREE = await import('three');
   await Promise.race([
-    Promise.all([document.fonts.load('850 100px "Inter Tight"'), document.fonts.load('300 100px "Inter Tight"')]).then(()=>document.fonts.ready),
+    Promise.all([document.fonts.load('800 100px "Rubik"'), document.fonts.load('500 100px "Inter Tight"')]).then(()=>document.fonts.ready),
     new Promise(r=>setTimeout(r,4000))
   ]);
   const pcbB64 = (await (await fetch('pcb.b64')).text()).trim();
@@ -397,9 +447,22 @@ async function boot(){
     vec2 v=texture2D(uVelocity,vUv).xy-0.5*vec2(R-L,T-B); gl_FragColor=vec4(v,0.,1.); }`;
   const COMPOSITE_FRAG = `precision highp float; varying vec2 vUv; uniform sampler2D tBase; uniform sampler2D tReveal; uniform sampler2D tDye;
     uniform float revealSize; uniform float edgeSoftness; uniform float edgeWidth;
-  void main(){ float d=texture2D(tDye,vUv).r; float raw=d*revealSize;
+    uniform vec4 uRects[14]; uniform float uRise[14]; uniform int uCount;
+  void main(){
+    vec2 suv=vUv; bool bg=false;
+    for(int i=0;i<14;i++){
+      if(i>=uCount) break;
+      vec4 R=uRects[i];
+      if(vUv.x>=R.x&&vUv.x<=R.z&&vUv.y>=R.y&&vUv.y<=R.w){
+        float bh=R.w-R.y;
+        suv=vec2(vUv.x,vUv.y+uRise[i]*bh);
+        if(suv.y<R.y||suv.y>R.w) bg=true;
+      }
+    }
+    if(bg){ gl_FragColor=vec4(0.957,0.949,0.925,1.0); return; }
+    float d=texture2D(tDye,vUv).r; float raw=d*revealSize;
     float mask=clamp(smoothstep(edgeSoftness,edgeSoftness+edgeWidth,raw),0.,1.);
-    vec4 base=texture2D(tBase,vUv); vec4 reveal=texture2D(tReveal,vUv);
+    vec4 base=texture2D(tBase,suv); vec4 reveal=texture2D(tReveal,suv);
     gl_FragColor=mix(base,reveal,mask); }`;
 
   const container = document.getElementById('app');
@@ -436,23 +499,43 @@ async function boot(){
   const divergenceMat=program(DIVERGENCE_FRAG,{uVelocity:{value:null},texelSize:{value:simTexel}});
   const pressureMat=program(PRESSURE_FRAG,{uPressure:{value:null},uDivergence:{value:null},texelSize:{value:simTexel}});
   const gradientMat=program(GRADIENT_SUBTRACT_FRAG,{uPressure:{value:null},uVelocity:{value:null},texelSize:{value:simTexel}});
+  const NL=14;
+  const riseArr=new Array(NL).fill(1.2);
+  const rectArr=[]; for(let i=0;i<NL;i++) rectArr.push(new THREE.Vector4(0,0,0,0));
   const compositeMat=program(COMPOSITE_FRAG,{tBase:{value:null},tReveal:{value:null},tDye:{value:null},
-    revealSize:{value:CONFIG.revealSize},edgeSoftness:{value:CONFIG.edgeSoftness},edgeWidth:{value:CONFIG.edgeWidth}});
+    revealSize:{value:CONFIG.revealSize},edgeSoftness:{value:CONFIG.edgeSoftness},edgeWidth:{value:CONFIG.edgeWidth},
+    uRects:{value:rectArr},uRise:{value:riseArr},uCount:{value:0}});
 
   // ---- base & reveal layers: the name, plain and circuit-board ---------
   const LINES = ['PHILIP','NISEVICH'];
+  // draws the name letter by letter (Rubik, slightly rounded) and returns per-letter rects in px
   function drawName(ctx, w, h, style){
     let fs = h * 0.30;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const setF = s => ctx.font = `850 ${s}px "Inter Tight", system-ui, sans-serif`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const TIGHT = 0.95;
+    const setF = s => ctx.font = `800 ${s}px Rubik, system-ui, sans-serif`;
+    const layout = () => LINES.map(line => {
+      const ws = [...line].map(ch => ctx.measureText(ch).width);
+      return { ws, total: ws.reduce((a, b) => a + b, 0) * TIGHT };
+    });
     setF(fs);
-    const widest = Math.max(...LINES.map(l => ctx.measureText(l).width));
-    fs = fs * Math.min(1, (w * 0.9) / widest);
-    setF(fs);
-    ctx.fillStyle = style;
+    let lay = layout();
+    fs = fs * Math.min(1, (w * 0.94) / Math.max(...lay.map(l => l.total)));
+    setF(fs); lay = layout();
     const lh = fs * 0.88, cy = h * 0.47;
-    ctx.fillText(LINES[0], w/2, cy - lh/2);
-    ctx.fillText(LINES[1], w/2, cy + lh/2);
+    ctx.fillStyle = style;
+    const rects = [];
+    lay.forEach((L, li) => {
+      const y = cy + (li === 0 ? -lh / 2 : lh / 2);
+      let x = (w - L.total) / 2;
+      [...LINES[li]].forEach((ch, ci) => {
+        const adv = L.ws[ci] * TIGHT;
+        ctx.fillText(ch, x, y);
+        rects.push({ x0: x, x1: x + adv, y0: y - lh / 2, y1: y + lh / 2 });
+        x += adv;
+      });
+    });
+    return rects;
   }
   const baseC = document.createElement('canvas'), revealC = document.createElement('canvas');
   const baseTex = new THREE.CanvasTexture(baseC), revealTex = new THREE.CanvasTexture(revealC);
@@ -465,6 +548,9 @@ async function boot(){
     const b = baseC.getContext('2d');
     b.fillStyle = '#f4f2ec'; b.fillRect(0,0,w,h);
     drawName(b, w, h, '#101010');
+    const rects = drawName(document.createElement('canvas').getContext('2d'), w, h, '#fff');
+    rects.slice(0, NL).forEach((R, i) => rectArr[i].set(R.x0 / w, 1 - R.y1 / h, R.x1 / w, 1 - R.y0 / h));
+    compositeMat.uniforms.uCount.value = Math.min(rects.length, NL);
     const r = revealC.getContext('2d');
     r.fillStyle = '#0a0a0b'; r.fillRect(0,0,w,h);
     const ia = pcb.width / pcb.height, ca = w / h;
@@ -487,6 +573,7 @@ async function boot(){
       r.putImageData(imgD, 0, 0);
     }
     baseTex.needsUpdate = revealTex.needsUpdate = true;
+    if (pendingRise && compositeMat.uniforms.uCount.value > 0){ pendingRise = false; startRise(); }
   }
   sizeLayers();
   compositeMat.uniforms.tBase.value = baseTex;
@@ -520,7 +607,32 @@ async function boot(){
     splatMat.uniforms.color.value.set(amount, amount, amount);
     blit(splatMat, dye.write); dye.swap();
   }
-  const intro = { t:0, active:true, lastX:0.5, lastY:0.5 };
+  const intro = { t:0, active:false, lastX:0.5, lastY:0.5 };
+  let riseStarted = false, sweepStarted = false, pendingRise = false;
+  function startSweep(){
+    if (sweepStarted) return; sweepStarted = true;
+    if (!pointer.interacted) { intro.t = 0; intro.active = true; }
+  }
+  function startRise(){
+    if (riseStarted) return;
+    const count = compositeMat.uniforms.uCount.value;
+    if (count === 0){ pendingRise = true; return; }
+    riseStarted = true;
+    const order = [...Array(count).keys()].sort(() => Math.random() - .5);
+    const t0 = performance.now() + 200;
+    (function frame(now){
+      let done = true;
+      for (let k = 0; k < count; k++){
+        const t = Math.min(Math.max((now - t0 - k * 70) / 1800, 0), 1);
+        if (t < 1) done = false;
+        const e = t < .5 ? 8 * t * t * t * t : 1 - 8 * Math.pow(1 - t, 4);
+        riseArr[order[k]] = (1 - e) * 1.2;
+      }
+      if (!done) requestAnimationFrame(frame);
+      else { for (let i = 0; i < NL; i++) riseArr[i] = 0; startSweep(); }
+    })(performance.now());
+  }
+  window.addEventListener('loader-done', startRise);
 
   function step(){
     if (intro.active){
@@ -585,12 +697,132 @@ boot().catch(e => { console.error(e); fail(); });
 </script>
 
 <script>
-// menu
-const menu = document.getElementById('menu');
-document.getElementById('menuBtn').addEventListener('click', () => { menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); });
-function closeMenu(){ menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); }
-document.getElementById('menuClose').addEventListener('click', closeMenu);
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+// ---- smooth scroll: same Lenis setup as the karl landing page ----
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis = null;
+if (!reduceMotion && window.Lenis){
+  lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, syncTouch: false });
+  (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })(0);
+}
+
+// ---- menu (noth.in pattern: tiny dropdown under MENU, staggered mask reveals) ----
+const menuW = document.getElementById('menuW');
+const menuBtn = document.getElementById('menuBtn');
+const menuLinks = [...document.querySelectorAll('#menuLinks a')];
+function setMenu(open){
+  menuW.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuLinks.forEach((a, i) => {
+    const d = open ? i * 45 : (menuLinks.length - 1 - i) * 35;
+    a.style.transitionDelay = d + 'ms';
+    a.firstElementChild.style.transitionDelay = d + 'ms';
+  });
+}
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menuW.classList.contains('open')); });
+document.addEventListener('click', e => { if (!menuW.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+// ---- wipe transition (noth.in page-change panel) then instant jump ----
+const wipe = document.getElementById('wipe');
+let wiping = false;
+function goTo(hash){
+  const target = document.querySelector(hash);
+  if (!target || wiping) return;
+  setMenu(false);
+  wiping = true;
+  const ease = 'cubic-bezier(0.77,0,0.18,1)';
+  wipe.animate([{ transform: 'translateY(102%)' }, { transform: 'translateY(0%)' }], { duration: 550, easing: ease, fill: 'both' }).onfinish = () => {
+    if (lenis) lenis.scrollTo(target, { immediate: true }); else target.scrollIntoView();
+    const a2 = wipe.animate([{ transform: 'translateY(0%)' }, { transform: 'translateY(-102%)' }], { duration: 650, easing: ease, fill: 'both', delay: 80 });
+    a2.onfinish = () => { a2.cancel(); wipe.style.transform = 'translateY(102%)'; wiping = false; };
+  };
+}
+menuLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(a.getAttribute('href')); }));
+document.querySelector('#topbar .logo').addEventListener('click', e => { e.preventDefault(); goTo('#hero'); });
+
+// ---- loader: noth.in-style countdown + cycling photos, once per session ----
+const loader = document.getElementById('loader');
+const lGap = document.getElementById('lGap');
+const lCount = document.getElementById('lCount');
+function finishLoader(){
+  loader.style.display = 'none';
+  document.body.classList.remove('locked');
+  if (lenis) lenis.start();
+  document.getElementById('hero').classList.add('hero-in');
+  window.dispatchEvent(new Event('loader-done'));
+}
+const played = (() => { try { return sessionStorage.getItem('pn:loader-played') === '1'; } catch (e) { return false; } })();
+if (played || reduceMotion){ finishLoader(); }
+else {
+  try { sessionStorage.setItem('pn:loader-played', '1'); } catch (e) {}
+  document.body.classList.add('locked');
+  if (lenis) lenis.stop();
+  const P4 = 'cubic-bezier(0.77,0,0.18,1)', BK = 'cubic-bezier(0.34,1.45,0.64,1)';
+  const DB = 'data:image/jpeg;base64,';
+  const imgs = [];
+  function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
+  fetch('pcb.b64').then(r => r.text()).then(t => addImg(DB + t.trim())).catch(() => {});
+  fetch('radio.b64').then(r => r.text()).then(t => addImg(DB + t.trim())).catch(() => {});
+  fetch('../map.b64').then(r => r.text()).then(t => addImg(DB + t.trim())).catch(() => {});
+  fetch('a2.json').then(r => r.json()).then(a => { addImg(a.esp ? DB + a.esp : null); addImg(a.iron ? DB + a.iron : null); }).catch(() => {});
+  fetch('../shots.json').then(r => r.json()).then(s => addImg(s['sw-canvas'])).catch(() => {});
+
+  // P and . rise from their masks
+  document.getElementById('lP').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both' });
+  document.getElementById('lDot').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both', delay: 120 });
+
+  const EF = 5000;
+  const rM = t => 100 + 400 * (1 - Math.sin(Math.min(t / EF, 1) * Math.PI));
+  let xi = 0, cycleStart = 0, ended = false;
+  const tLoad = performance.now();
+  function pop(i){
+    const im = imgs[i]; if (!im) return;
+    im.animate([{ opacity: 0, transform: 'scale(.8) rotate(-3deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }], { duration: 320, easing: BK, fill: 'both' });
+  }
+  function cycle(){
+    if (ended) return;
+    const el = performance.now() - cycleStart;
+    if (el >= EF){ endLoader(); return; }
+    const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' });
+    xi = (xi + 1) % imgs.length; pop(xi);
+    setTimeout(cycle, rM(el));
+  }
+  function startCounter(){
+    const t0 = performance.now(), D = 6700;
+    (function cf(){
+      if (ended) return;
+      const t = Math.min((performance.now() - t0) / D, 1);
+      const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      lCount.textContent = String(Math.round(100 * (1 - e))).padStart(3, '0');
+      if (t < 1) requestAnimationFrame(cf);
+    })();
+  }
+  function startCycle(){
+    if (imgs.length === 0){
+      if (performance.now() - tLoad > 3500){ endLoader(); return; }
+      setTimeout(startCycle, 150); return;
+    }
+    pop(0); cycleStart = performance.now();
+    setTimeout(cycle, rM(0));
+    startCounter();
+  }
+  function endLoader(){
+    if (ended) return; ended = true;
+    const cur = imgs[xi];
+    if (cur) cur.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 600, easing: P4, fill: 'both', delay: 400 });
+    lGap.animate([{ width: getComputedStyle(lGap).width }, { width: '1rem' }], { duration: 800, easing: P4, fill: 'both', delay: 600 });
+    lCount.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'both', delay: 900 });
+    setTimeout(() => {
+      loader.animate([{ height: '100vh' }, { height: '0px' }], { duration: 1800, easing: P4, fill: 'both' }).onfinish = finishLoader;
+    }, 1400);
+  }
+  // gap opens, then photos start cycling
+  setTimeout(() => {
+    const gw = window.matchMedia('(max-width: 991px)').matches ? '10rem' : '16rem';
+    lGap.animate([{ width: '1rem' }, { width: gw }], { duration: 1200, easing: P4, fill: 'both' });
+  }, 1000);
+  setTimeout(startCycle, 1500);
+}
 
 // reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
