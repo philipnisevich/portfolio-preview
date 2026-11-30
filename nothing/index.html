@@ -34,7 +34,7 @@ body.locked{overflow:hidden}
 .lmask{display:inline-block;overflow:hidden;vertical-align:bottom}
 .lmask>span{display:inline-block;transform:translateY(115%)}
 #lGap{width:1rem;height:min(20rem,52vw);display:flex;align-items:center;justify-content:center;position:relative}
-#lGap img{position:absolute;width:min(17rem,52vw);height:min(17rem,52vw);object-fit:cover;border-radius:6px;opacity:0}
+#lGap img{position:absolute;max-height:clamp(64px,9vw,120px);max-width:min(15rem,46vw);opacity:0}
 #lCount{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.2em;text-align:center}
 
 /* page wipe transition */
@@ -48,10 +48,6 @@ body.locked{overflow:hidden}
 .hero-in .hfur.br{transition-delay:.72s}
 .hero-in #scrollHint{transition-delay:.85s}
 .htag{font-weight:500;font-size:15px;line-height:1.35;letter-spacing:-.01em;pointer-events:none}
-.pill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#101010;color:#f4f2ec;
-  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-  padding:11px 20px;border-radius:999px;pointer-events:auto;transition:opacity .25s}
-.pill:hover{opacity:.72}
 .hlinks{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .hlinks a{pointer-events:auto}
 .hlinks a:hover{opacity:.55}
@@ -63,15 +59,15 @@ body.locked{overflow:hidden}
 #topbar .logo{font-family:var(--wm);font-weight:800;font-size:17px;letter-spacing:.01em;pointer-events:auto}
 .menu-w{position:relative;pointer-events:auto}
 .menu-btn{display:flex;align-items:center;gap:7px;background:none;border:0;color:#fff;cursor:pointer;
-  font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:0}
-.menu-btn svg{width:6px;height:6px;display:block}
-.menu-links-w{position:absolute;top:calc(100% + 10px);right:0;display:flex;flex-direction:column;gap:3px;text-align:right}
-.menu-links-w a{display:block;overflow:hidden;height:0;font-family:var(--mono);font-weight:700;font-size:11px;
-  letter-spacing:.14em;text-transform:uppercase;line-height:15px;
+  font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0}
+.menu-btn svg{width:7px;height:7px;display:block}
+.menu-links-w{position:absolute;top:100%;right:0;display:flex;flex-direction:column;gap:5px;text-align:right;padding-top:10px}
+.menu-links-w a{display:block;overflow:hidden;height:0;font-family:var(--mono);font-weight:700;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;line-height:19px;
   transition:height .5s cubic-bezier(.76,0,.24,1)}
 .menu-links-w a span{display:block;transform:translateY(115%);transition:transform .5s cubic-bezier(.76,0,.24,1)}
 .menu-links-w a:hover{opacity:.55}
-.menu-w.open .menu-links-w a{height:15px}
+.menu-w.open .menu-links-w a{height:19px}
 .menu-w.open .menu-links-w a span{transform:none}
 
 /* hero */
@@ -200,7 +196,6 @@ body.locked{overflow:hidden}
   <div id="heroStatic"><h1>PHILIP<br>NISEVICH</h1></div>
   <div class="hlabel tl hfur">
     <p class="htag">Software &amp; embedded systems.<br>Agents, boards, and the wiring in&nbsp;between.</p>
-    <a class="pill" href="mailto:philipnisevich@gmail.com">Say hi <span>&nearr;</span></a>
   </div>
   <div class="hlabel bl hfur"><span style="font-size:13px">Los Gatos, California</span></div>
   <div class="hlabel br hfur">
@@ -389,6 +384,7 @@ body.locked{overflow:hidden}
   <div class="credits mono rv">
     <span>Based in Los Gatos, California &middot; email is fastest</span>
     <span>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG">Macro circuit board</a> Ingo Dierking CC BY-SA 4.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg">ESP32 Dev Board</a> Edwiyanto CC BY-SA 4.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:Pinecil_USB_C_soldering_iron.jpg">Pinecil soldering iron</a> 4300streetcar CC BY 4.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:Portable_AM_FM_radio_inside_macro_0727_01.JPG">Radio inside macro</a> Mhzk1600 CC BY-SA 3.0 &mdash; reference photos, not the actual devices</span>
+    <span>Loader components: <a href="https://commons.wikimedia.org/wiki/User:Evan-Amos">Evan-Amos</a> public domain &middot; <a href="https://commons.wikimedia.org/wiki/File:KL_Motorola_68010_DIP.jpg">Motorola 68010</a> Konstantin Lanzet CC BY-SA 3.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:5mm_Red_LED.jpg">Red LED</a> oomlout CC BY-SA 2.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg">ESP32 board</a> Ubahnverleih CC0</span>
     <span>Liquid cursor effect: Philip&rsquo;s own <a href="https://github.com/philipnisevich/liquid-cursor-reveal">liquid-cursor-reveal</a> &middot; architecture after <a href="https://noth.in">noth.in</a></span>
   </div>
 </footer>
@@ -445,25 +441,30 @@ async function boot(){
   void main(){ float L=texture2D(uPressure,vUv-vec2(texelSize.x,0.)).x; float R=texture2D(uPressure,vUv+vec2(texelSize.x,0.)).x;
     float T=texture2D(uPressure,vUv+vec2(0.,texelSize.y)).x; float B=texture2D(uPressure,vUv-vec2(0.,texelSize.y)).x;
     vec2 v=texture2D(uVelocity,vUv).xy-0.5*vec2(R-L,T-B); gl_FragColor=vec4(v,0.,1.); }`;
-  const COMPOSITE_FRAG = `precision highp float; varying vec2 vUv; uniform sampler2D tBase; uniform sampler2D tReveal; uniform sampler2D tDye;
+  const COMPOSITE_FRAG = `precision highp float; varying vec2 vUv; uniform sampler2D tBaseL; uniform sampler2D tRevealL; uniform sampler2D tDye;
     uniform float revealSize; uniform float edgeSoftness; uniform float edgeWidth;
     uniform vec4 uRects[14]; uniform float uRise[14]; uniform int uCount;
+    uniform float uTexX[14]; uniform vec2 uSheet; uniform vec2 uDisp;
   void main(){
-    vec2 suv=vUv; bool bg=false;
+    vec3 base=vec3(0.957,0.949,0.925); vec3 rev=vec3(0.039,0.039,0.043);
     for(int i=0;i<14;i++){
       if(i>=uCount) break;
       vec4 R=uRects[i];
-      if(vUv.x>=R.x&&vUv.x<=R.z&&vUv.y>=R.y&&vUv.y<=R.w){
+      if(vUv.x>=R.x&&vUv.x<R.z&&vUv.y>=R.y&&vUv.y<R.w){
         float bh=R.w-R.y;
-        suv=vec2(vUv.x,vUv.y+uRise[i]*bh);
-        if(suv.y<R.y||suv.y>R.w) bg=true;
+        float rel=(vUv.y-R.y)/bh+uRise[i];
+        if(rel>=0.0&&rel<=1.0){
+          float sx=(uTexX[i]+(vUv.x-R.x)*uDisp.x)/uSheet.x;
+          vec4 tb=texture2D(tBaseL,vec2(sx,rel));
+          vec4 tr=texture2D(tRevealL,vec2(sx,rel));
+          base=mix(base,tb.rgb,tb.a);
+          rev=mix(rev,tr.rgb,tr.a);
+        }
       }
     }
-    if(bg){ gl_FragColor=vec4(0.957,0.949,0.925,1.0); return; }
     float d=texture2D(tDye,vUv).r; float raw=d*revealSize;
     float mask=clamp(smoothstep(edgeSoftness,edgeSoftness+edgeWidth,raw),0.,1.);
-    vec4 base=texture2D(tBase,suv); vec4 reveal=texture2D(tReveal,suv);
-    gl_FragColor=mix(base,reveal,mask); }`;
+    gl_FragColor=vec4(mix(base,rev,mask),1.0); }`;
 
   const container = document.getElementById('app');
   const renderer = new THREE.WebGLRenderer({ antialias:false, alpha:false });
@@ -502,83 +503,88 @@ async function boot(){
   const NL=14;
   const riseArr=new Array(NL).fill(1.2);
   const rectArr=[]; for(let i=0;i<NL;i++) rectArr.push(new THREE.Vector4(0,0,0,0));
-  const compositeMat=program(COMPOSITE_FRAG,{tBase:{value:null},tReveal:{value:null},tDye:{value:null},
+  const texXArr=new Array(NL).fill(0);
+  const compositeMat=program(COMPOSITE_FRAG,{tBaseL:{value:null},tRevealL:{value:null},tDye:{value:null},
     revealSize:{value:CONFIG.revealSize},edgeSoftness:{value:CONFIG.edgeSoftness},edgeWidth:{value:CONFIG.edgeWidth},
-    uRects:{value:rectArr},uRise:{value:riseArr},uCount:{value:0}});
+    uRects:{value:rectArr},uRise:{value:riseArr},uCount:{value:0},
+    uTexX:{value:texXArr},uSheet:{value:new THREE.Vector2(1,1)},uDisp:{value:new THREE.Vector2(1,1)}});
 
-  // ---- base & reveal layers: the name, plain and circuit-board ---------
+  // ---- letter sprite sheets: the name as packed glyph slots (no overlap, no slivers) ----
   const LINES = ['PHILIP','NISEVICH'];
-  // draws the name letter by letter (Rubik, slightly rounded) and returns per-letter rects in px
-  function drawName(ctx, w, h, style){
-    let fs = h * 0.30;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  // measures the name; returns per-letter display rects (px) and sprite-sheet x offsets
+  function layoutName(w, h){
+    const meas = document.createElement('canvas').getContext('2d');
     const TIGHT = 0.95;
-    const setF = s => ctx.font = `800 ${s}px Rubik, system-ui, sans-serif`;
-    const layout = () => LINES.map(line => {
-      const ws = [...line].map(ch => ctx.measureText(ch).width);
-      return { ws, total: ws.reduce((a, b) => a + b, 0) * TIGHT };
-    });
+    let fs = h * 0.30;
+    const setF = s => meas.font = `800 ${s}px Rubik, system-ui, sans-serif`;
     setF(fs);
-    let lay = layout();
-    fs = fs * Math.min(1, (w * 0.94) / Math.max(...lay.map(l => l.total)));
-    setF(fs); lay = layout();
+    let widths = LINES.map(line => [...line].map(ch => meas.measureText(ch).width));
+    fs = fs * Math.min(1, (w * 0.94) / Math.max(...widths.map(a => a.reduce((x, y) => x + y, 0) * TIGHT)));
+    setF(fs);
+    widths = LINES.map(line => [...line].map(ch => meas.measureText(ch).width));
     const lh = fs * 0.88, cy = h * 0.47;
-    ctx.fillStyle = style;
-    const rects = [];
-    lay.forEach((L, li) => {
+    const rects = [], texX = []; let sx = 0;
+    LINES.forEach((line, li) => {
       const y = cy + (li === 0 ? -lh / 2 : lh / 2);
-      let x = (w - L.total) / 2;
-      [...LINES[li]].forEach((ch, ci) => {
-        const adv = L.ws[ci] * TIGHT;
-        ctx.fillText(ch, x, y);
-        rects.push({ x0: x, x1: x + adv, y0: y - lh / 2, y1: y + lh / 2 });
-        x += adv;
+      const total = widths[li].reduce((a, b) => a + b, 0) * TIGHT;
+      let x = (w - total) / 2;
+      [...line].forEach((ch, ci) => {
+        const aw = widths[li][ci];
+        rects.push({ x0: x, x1: x + aw, y0: y - lh / 2, y1: y + lh / 2 });
+        texX.push(sx + 1); sx += Math.ceil(aw) + 2;
+        x += aw * TIGHT;
       });
     });
-    return rects;
+    return { fs, lh, rects, texX, sheetW: sx };
   }
-  const baseC = document.createElement('canvas'), revealC = document.createElement('canvas');
-  const baseTex = new THREE.CanvasTexture(baseC), revealTex = new THREE.CanvasTexture(revealC);
+  const sheetC = document.createElement('canvas'), sheetR = document.createElement('canvas');
+  const baseTex = new THREE.CanvasTexture(sheetC), revealTex = new THREE.CanvasTexture(sheetR);
   [baseTex, revealTex].forEach(t => { t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; });
 
   let riseStarted = false, sweepStarted = false, pendingRise = false;
   function sizeLayers(){
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(hero.clientWidth * dpr), h = Math.round(hero.clientHeight * dpr);
-    baseC.width = revealC.width = w; baseC.height = revealC.height = h;
-    const b = baseC.getContext('2d');
-    b.fillStyle = '#f4f2ec'; b.fillRect(0,0,w,h);
-    drawName(b, w, h, '#101010');
-    const rects = drawName(document.createElement('canvas').getContext('2d'), w, h, '#fff');
-    rects.slice(0, NL).forEach((R, i) => rectArr[i].set(R.x0 / w, 1 - R.y1 / h, R.x1 / w, 1 - R.y0 / h));
-    compositeMat.uniforms.uCount.value = Math.min(rects.length, NL);
-    const r = revealC.getContext('2d');
-    r.fillStyle = '#0a0a0b'; r.fillRect(0,0,w,h);
-    const ia = pcb.width / pcb.height, ca = w / h;
-    let dw, dh;
-    if (ca > ia) { dw = w; dh = w / ia; } else { dh = h; dw = h * ia; }
-    r.globalAlpha = 0.92;
-    r.drawImage(pcb, (w-dw)/2, (h-dh)/2, dw, dh);
-    r.globalAlpha = 1;
-    // clip the photo to the name on the CPU (canvas composite ops are flaky on some rasterizers)
-    const maskC = document.createElement('canvas');
-    maskC.width = w; maskC.height = h;
-    drawName(maskC.getContext('2d'), w, h, '#ffffff');
-    const md = maskC.getContext('2d').getImageData(0, 0, w, h).data;
-    let maskPx = 0;
-    for (let i = 3; i < md.length; i += 4) if (md[i] > 10) maskPx++;
-    if (maskPx > 0) {
-      const imgD = r.getImageData(0, 0, w, h);
-      const rp = imgD.data;
-      for (let i = 0; i < rp.length; i += 4) rp[i + 3] = (rp[i + 3] * md[i + 3] + 127) / 255 | 0;
-      r.putImageData(imgD, 0, 0);
+    const L = layoutName(w, h);
+    const sw = Math.max(1, L.sheetW), sh = Math.max(1, Math.ceil(L.lh));
+    sheetC.width = sheetR.width = sw; sheetC.height = sheetR.height = sh;
+    function drawLetters(ctx){
+      ctx.clearRect(0, 0, sw, sh);
+      ctx.font = `800 ${L.fs}px Rubik, system-ui, sans-serif`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      let k = 0;
+      LINES.forEach(line => { [...line].forEach(ch => { ctx.fillText(ch, L.texX[k], sh / 2); k++; }); });
     }
+    const b = sheetC.getContext('2d');
+    b.fillStyle = '#101010'; drawLetters(b);
+    // reveal sheet: pcb photo cover-fit, clipped to the letters on the CPU
+    // (canvas composite ops are flaky on some rasterizers)
+    const r = sheetR.getContext('2d');
+    const ia = pcb.width / pcb.height, sa = sw / sh;
+    let dw, dh;
+    if (sa > ia) { dw = sw; dh = sw / ia; } else { dh = sh; dw = sh * ia; }
+    r.globalAlpha = 0.92;
+    r.drawImage(pcb, (sw-dw)/2, (sh-dh)/2, dw, dh);
+    r.globalAlpha = 1;
+    const maskC = document.createElement('canvas');
+    maskC.width = sw; maskC.height = sh;
+    const mc = maskC.getContext('2d'); mc.fillStyle = '#ffffff'; drawLetters(mc);
+    const md = mc.getImageData(0, 0, sw, sh).data;
+    const imgD = r.getImageData(0, 0, sw, sh);
+    const rp = imgD.data;
+    for (let i = 0; i < rp.length; i += 4) rp[i + 3] = (rp[i + 3] * md[i + 3] + 127) / 255 | 0;
+    r.putImageData(imgD, 0, 0);
+    L.rects.slice(0, NL).forEach((R, i) => rectArr[i].set(R.x0 / w, 1 - R.y1 / h, R.x1 / w, 1 - R.y0 / h));
+    L.texX.slice(0, NL).forEach((x, i) => { texXArr[i] = x; });
+    compositeMat.uniforms.uCount.value = Math.min(L.rects.length, NL);
+    compositeMat.uniforms.uSheet.value.set(sw, sh);
+    compositeMat.uniforms.uDisp.value.set(w, h);
     baseTex.needsUpdate = revealTex.needsUpdate = true;
     if (pendingRise && compositeMat.uniforms.uCount.value > 0){ pendingRise = false; startRise(); }
   }
   sizeLayers();
-  compositeMat.uniforms.tBase.value = baseTex;
-  compositeMat.uniforms.tReveal.value = revealTex;
+  compositeMat.uniforms.tBaseL.value = baseTex;
+  compositeMat.uniforms.tRevealL.value = revealTex;
 
   function sizeRenderer(){
     renderer.setSize(hero.clientWidth, hero.clientHeight);
@@ -633,6 +639,7 @@ async function boot(){
     })(performance.now());
   }
   window.addEventListener('loader-done', startRise);
+  if (window.__loaderDone) startRise();
 
   function step(){
     if (intro.active){
@@ -687,7 +694,7 @@ async function boot(){
     running = on;
     renderer.setAnimationLoop(on ? step : null);
   }
-  document.fonts.ready.then(() => sizeLayers());
+  document.fonts.ready.then(() => { if (!riseStarted) sizeLayers(); });
   new IntersectionObserver(es => es.forEach(e => setRun(e.isIntersecting)), { threshold: 0.02 }).observe(hero);
   document.addEventListener('visibilitychange', () => setRun(!document.hidden));
   setRun(true);
@@ -718,6 +725,10 @@ function setMenu(open){
     a.firstElementChild.style.transitionDelay = d + 'ms';
   });
 }
+if (window.matchMedia('(hover: hover)').matches){
+  menuW.addEventListener('pointerenter', () => setMenu(true));
+  menuW.addEventListener('pointerleave', () => setMenu(false));
+}
 menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menuW.classList.contains('open')); });
 document.addEventListener('click', e => { if (!menuW.contains(e.target)) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -745,6 +756,7 @@ const loader = document.getElementById('loader');
 const lGap = document.getElementById('lGap');
 const lCount = document.getElementById('lCount');
 function finishLoader(){
+  window.__loaderDone = true;
   loader.style.display = 'none';
   document.body.classList.remove('locked');
   if (lenis) lenis.start();
@@ -758,14 +770,10 @@ else {
   document.body.classList.add('locked');
   if (lenis) lenis.stop();
   const P4 = 'cubic-bezier(0.77,0,0.18,1)', BK = 'cubic-bezier(0.34,1.45,0.64,1)';
-  const DB = 'data:image/jpeg;base64,';
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
-  fetch('pcb.b64').then(r => r.text()).then(t => addImg(DB + t.trim())).catch(() => {});
-  fetch('radio.b64').then(r => r.text()).then(t => addImg(DB + t.trim())).catch(() => {});
-  fetch('../map.b64').then(r => r.text()).then(t => addImg(DB + t.trim())).catch(() => {});
-  fetch('a2.json').then(r => r.json()).then(a => { addImg(a.esp ? DB + a.esp : null); addImg(a.iron ? DB + a.iron : null); }).catch(() => {});
-  fetch('../shots.json').then(r => r.json()).then(s => addImg(s['sw-canvas'])).catch(() => {});
+  Promise.all([fetch('comps1.json').then(r => r.json()), fetch('comps2.json').then(r => r.json())])
+    .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
 
   // P and . rise from their masks
   document.getElementById('lP').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both' });
