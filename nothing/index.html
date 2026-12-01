@@ -805,7 +805,12 @@ else {
       const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       lCount.textContent = String(Math.round(100 * (1 - e))).padStart(3, '0');
       if (t < 1) requestAnimationFrame(cf);
-      else { lCount.textContent = '000'; setTimeout(endLoader, 350); }
+      else {
+        lCount.textContent = '000';
+        const last = imgs.length - 1;
+        if (last >= 0 && xi !== last){ const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' }); xi = last; pop(xi); }
+        setTimeout(endLoader, 350);
+      }
     })();
   }
   function startCycle(){
