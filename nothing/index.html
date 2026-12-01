@@ -395,7 +395,7 @@ async function boot(){
     Promise.all([document.fonts.load('800 100px "Rubik"'), document.fonts.load('500 100px "Inter Tight"')]).then(()=>document.fonts.ready),
     new Promise(r=>setTimeout(r,4000))
   ]);
-  const pcbB64 = (await (await fetch('pcb.b64?v=56')).text()).trim();
+  const pcbB64 = (await (await fetch('pcb.b64?v=57')).text()).trim();
   const pcb = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src='data:image/jpeg;base64,'+pcbB64; });
 
   const CONFIG = { simResolution:256, dyeResolution:512, dt:0.016, pressureIterations:20, curl:0,
@@ -774,7 +774,7 @@ else {
   const P4 = 'cubic-bezier(0.77,0,0.18,1)', BK = 'cubic-bezier(0.34,1.45,0.64,1)';
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
-  Promise.all([fetch('comps1.json?v=56').then(r => r.json()), fetch('comps2.json?v=56').then(r => r.json())])
+  Promise.all([fetch('comps1.json?v=57').then(r => r.json()), fetch('comps2.json?v=57').then(r => r.json())])
     .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
 
   // P and . rise from their masks
@@ -798,7 +798,7 @@ else {
     setTimeout(cycle, rM(el));
   }
   function startCounter(){
-    const t0 = performance.now(), D = 6700;
+    const t0 = performance.now(), D = EF;
     (function cf(){
       if (ended) return;
       const t = Math.min((performance.now() - t0) / D, 1);
@@ -842,15 +842,15 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 // images from base64 sidecars
 const D = 'data:image/jpeg;base64,';
 function setImg(id, src){ const el = document.getElementById(id); if (!el) return; if (!src){ const f = el.closest('figure,.band'); if (f) f.style.display = 'none'; return; } el.src = src; }
-fetch('a2.json?v=56').then(r => r.json()).then(a => {
+fetch('a2.json?v=57').then(r => r.json()).then(a => {
   setImg('img-esp', a.esp ? D + a.esp : null);
   setImg('img-iron', a.iron ? D + a.iron : null);
 }).catch(() => { setImg('img-esp', null); setImg('img-iron', null); });
-fetch('nova.b64?v=56').then(r => r.text()).then(t => setImg('img-nova', D + t.trim())).catch(() => setImg('img-nova', null));
-fetch('../karl.b64?v=56').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
-fetch('pcb.b64?v=56').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
-fetch('../map.b64?v=56').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
-fetch('../shots.json?v=56').then(r => r.json()).then(s => {
+fetch('nova.b64?v=57').then(r => r.text()).then(t => setImg('img-nova', D + t.trim())).catch(() => setImg('img-nova', null));
+fetch('../karl.b64?v=57').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
+fetch('pcb.b64?v=57').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
+fetch('../map.b64?v=57').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
+fetch('../shots.json?v=57').then(r => r.json()).then(s => {
   setImg('shot-canvas', s['sw-canvas']);
   setImg('shot-benefy', s['sw-benefy']);
   setImg('shot-synqit', s['sw-synqit']);
