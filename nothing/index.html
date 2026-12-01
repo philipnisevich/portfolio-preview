@@ -97,8 +97,7 @@ body.locked{overflow:hidden}
 .sect{padding:14vh var(--pad)}
 .secthead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8vh;gap:16px;flex-wrap:wrap}
 .secthead h2{font-weight:300;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.02em}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
-.grid2 .card:nth-child(even){margin-top:16vh}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
 .card figure{position:relative;overflow:hidden;background:#1a1a1c;aspect-ratio:4/3}
 .card figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
 .card:hover figure img{transform:scale(1.035)}
@@ -142,6 +141,14 @@ body.locked{overflow:hidden}
 .row .go a.l-evb:hover{color:#f6682f}
 .row .when{display:block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
 .row:hover{background:rgba(127,127,120,.07)}
+/* honors expandable */
+#honors .row{cursor:pointer}
+.xcue{display:inline-block;margin-right:16px;font-weight:700;transition:transform .3s}
+#honors .row.open .xcue{transform:rotate(45deg)}
+.xpan{grid-column:1/-1;max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1)}
+#honors .row.open .xpan{max-height:500px}
+.xpan .xwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:16px 0 8px}
+.xpan iframe{width:100%;height:430px;border:0;background:#fff;border-radius:6px}
 
 /* photo band */
 .band{position:relative;height:62vh;min-height:340px;overflow:hidden}
@@ -165,8 +172,8 @@ body.locked{overflow:hidden}
 .credits a{border-bottom:1px dotted #555}
 
 @media(max-width:820px){
-  .grid2,.swgrid,.build{grid-template-columns:1fr}
-  .grid2 .card:nth-child(even){margin-top:0}
+  .pgrid,.build{grid-template-columns:1fr}
+  .xpan .xwrap{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:6px}
   .row .go{text-align:left}
   .row .go a{margin:0 14px 0 0}
@@ -192,8 +199,7 @@ body.locked{overflow:hidden}
     <nav class="menu-links-w" id="menuLinks">
       <a href="#about"><span>About</span></a>
       <a href="#work"><span>Work</span></a>
-      <a href="#hardware"><span>Hardware</span></a>
-      <a href="#software"><span>Software</span></a>
+      <a href="#projects"><span>Projects</span></a>
       <a href="#honors"><span>Honors</span></a>
       <a href="#contact"><span>Contact</span></a>
     </nav>
@@ -231,9 +237,19 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<section id="hardware" class="dark sect">
-  <div class="secthead rv"><span class="mono">( the bench )</span><h2>Hardware, made physical</h2></div>
-  <div class="grid2">
+<section id="projects" class="dark sect">
+  <div class="secthead rv"><span class="mono">( the bench + the desk )</span><h2>Projects</h2></div>
+  <div class="pgrid">
+    <article class="card rv">
+      <figure><img id="shot-canvas" alt="canvasbuddy screenshot"></figure>
+      <div class="meta">
+        <span class="mono">software &mdash; Next.js &middot; Supabase</span>
+        <h3>canvasbuddy</h3>
+        <p class="tip">talk to your Canvas schedule</p>
+        <p class="d">A safety-first assistant over the Canvas LMS API with grades, deadlines and assignment context, plus a student-approval submission flow.</p>
+        <a target="_blank" rel="noopener noreferrer" class="lnk mono" href="https://canvasbuddy.ai">open</a>
+      </div>
+    </article>
     <article class="card rv">
       <figure><img id="img-caltrain" alt="Caltrain LED wall map"></figure>
       <div class="meta">
@@ -242,6 +258,36 @@ body.locked{overflow:hidden}
         <p class="tip">a wall map where the trains actually move</p>
         <p class="d">Live train positions from the 511 GTFS-Realtime feed, pushed to a physical LED map on the wall. The trains move; so do the lights.</p>
         <a target="_blank" rel="noopener noreferrer" class="lnk mono" href="https://github.com/philipnisevich/caltrain-map">github</a>
+      </div>
+    </article>
+    <article class="card rv">
+      <figure><img id="shot-benefy" alt="benefy screenshot"></figure>
+      <div class="meta">
+        <span class="mono">software &mdash; Next.js &middot; TypeScript</span>
+        <h3>benefy</h3>
+        <p class="tip">17 benefit programs, one conversation</p>
+        <p class="d">A self-serve benefits screener for San Francisco. Every verdict comes from a unit-tested rules engine rather than the model. The agents only gather and explain.</p>
+        <a target="_blank" rel="noopener noreferrer" class="lnk mono" href="https://github.com/ben564885/benefy">github</a>
+      </div>
+    </article>
+    <article class="card rv">
+      <figure><img id="shot-karl" alt="karl app screenshot"></figure>
+      <div class="meta">
+        <span class="mono">software &mdash; Dart &middot; Flutter</span>
+        <h3>karl</h3>
+        <p class="tip">a festival app that wants you to look up</p>
+        <p class="d">Everything at Outside Lands costs you something else, a set for a secret dish, a walk across the park for a headliner, and karl says the trade out loud before you take it.</p>
+        <a target="_blank" rel="noopener noreferrer" class="lnk mono" href="https://github.com/ben564885/karl">github</a>
+      </div>
+    </article>
+    <article class="card rv">
+      <figure><img id="shot-synqit" alt="synqit screenshot"></figure>
+      <div class="meta">
+        <span class="mono">software &mdash; Jac</span>
+        <h3>synqit</h3>
+        <p class="tip">source control without branches</p>
+        <p class="d">Push an intent, an integration agent folds it into main. The repo is modelled as a dependency graph.</p>
+        <a target="_blank" rel="noopener noreferrer" class="lnk mono" href="https://github.com/philipnisevich/synqit">github</a>
       </div>
     </article>
     <article class="card rv">
@@ -269,99 +315,26 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<div class="band rv"><img id="img-iron" alt="Soldering iron, macro photograph">
-  <p class="cap mono">the other half of the workflow &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Pinecil_USB_C_soldering_iron.jpg">4300streetcar, CC BY 4.0</a></p>
-</div>
-
-<section id="software" class="sect">
-  <div class="secthead rv"><span class="mono">( the desk )</span><h2>Software that asks first</h2></div>
-  <div class="swgrid">
-    <article class="sw rv">
-      <figure><img id="shot-canvas" alt="canvasbuddy screenshot"></figure>
-      <div class="pad">
-        <span class="mono">Next.js &middot; Supabase</span>
-        <h3>canvasbuddy</h3>
-        <p class="tip">talk to your Canvas schedule</p>
-        <p class="d">A safety-first assistant over the Canvas LMS API with grades, deadlines and assignment context, plus a student-approval submission flow.</p>
-        <div class="lnkrow"><a target="_blank" rel="noopener noreferrer" class="mono" href="https://canvasbuddy.ai">open</a></div>
-      </div>
-    </article>
-    <article class="sw rv">
-      <figure><img id="shot-benefy" alt="benefy screenshot"></figure>
-      <div class="pad">
-        <span class="mono">Next.js &middot; TypeScript</span>
-        <h3>benefy</h3>
-        <p class="tip">17 benefit programs, one conversation</p>
-        <p class="d">A self-serve benefits screener for San Francisco. Every verdict comes from a unit-tested rules engine rather than the model. The agents only gather and explain.</p>
-        <div class="lnkrow"><a target="_blank" rel="noopener noreferrer" class="mono" href="https://github.com/ben564885/benefy">github</a></div>
-      </div>
-    </article>
-    <article class="sw type rv">
-      <div class="pad">
-        <span class="mono">Dart &middot; Flutter</span>
-        <h3>karl</h3>
-        <p class="tip">a festival app that wants you to look up</p>
-        <p class="d">Everything at Outside Lands costs you something else, a set for a secret dish, a walk across the park for a headliner, and karl says the trade out loud before you take it.</p>
-        <div class="lnkrow"><a target="_blank" rel="noopener noreferrer" class="mono" href="https://github.com/ben564885/karl">github</a></div>
-      </div>
-    </article>
-    <article class="sw rv">
-      <figure><img id="shot-synqit" alt="synqit screenshot"></figure>
-      <div class="pad">
-        <span class="mono">Jac</span>
-        <h3>synqit</h3>
-        <p class="tip">source control without branches</p>
-        <p class="d">Push an intent, an integration agent folds it into main. The repo is modelled as a dependency graph.</p>
-        <div class="lnkrow"><a target="_blank" rel="noopener noreferrer" class="mono" href="https://github.com/philipnisevich/synqit">github</a></div>
-      </div>
-    </article>
-    <article class="sw type rv">
-      <div class="pad">
-        <span class="mono">Swift &middot; FastAPI</span>
-        <h3>stok</h3>
-        <p class="tip">a trading agent that asks first</p>
-        <p class="d">Remembers how you trade, researches with specialist sub-agents, and proposes a sized trade, never executing without approval. Runs from the Mac notch.</p>
-        <div class="lnkrow"><a target="_blank" rel="noopener noreferrer" class="mono" href="https://github.com/philipnisevich/stok">github</a></div>
-      </div>
-    </article>
-    <article class="sw type rv">
-      <div class="pad">
-        <span class="mono">TypeScript</span>
-        <h3>Receipts</h3>
-        <p class="tip">no source link, no sentence</p>
-        <p class="d">Ask a spoken question about someone&rsquo;s recent work, get a cited evidence packet back. One hard rule, enforced in code.</p>
-        <div class="lnkrow"><a target="_blank" rel="noopener noreferrer" class="mono" href="https://github.com/philipnisevich/prform">github</a></div>
-      </div>
-    </article>
-    <article class="sw type rv">
-      <div class="pad">
-        <span class="mono">Node &middot; Kylon</span>
-        <h3>Collab</h3>
-        <p class="tip">two devs, one repo, zero conflicts</p>
-        <p class="d">Each developer&rsquo;s coding agent watches the other&rsquo;s in-flight edits and flags collisions while the code is still being written.</p>
-        <div class="lnkrow"><a target="_blank" rel="noopener noreferrer" class="mono" href="https://github.com/philipnisevich/Collab">github</a></div>
-      </div>
-    </article>
-  </div>
-</section>
-
 <section id="honors" class="sect" style="padding-top:4vh">
   <div class="secthead rv"><span class="mono">( the record )</span><h2>Honors</h2></div>
   <div class="rows rv">
     <div class="row">
       <h3>Bay Builders Hackathon</h3>
       <p class="what">1st place &middot; Best Use of Nimbleway &middot; AWS</p>
-      <p class="go mono"><a target="_blank" rel="noopener noreferrer" href="https://www.eventbrite.com/e/bay-builders-hackathon-tickets-1992041364345" class="l-evb">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/philip-nisevich_i-won-first-place-at-a-hackathon-i-was-never-share-7482687025112838144-WF0U/" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/mub2xlBcSxg" class="l-yt">demo</a></p>
+      <p class="go mono"><span class="xcue mono" aria-hidden="true">+</span><a target="_blank" rel="noopener noreferrer" href="https://www.eventbrite.com/e/bay-builders-hackathon-tickets-1992041364345" class="l-evb">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/philip-nisevich_i-won-first-place-at-a-hackathon-i-was-never-share-7482687025112838144-WF0U/" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/mub2xlBcSxg" class="l-yt">demo</a></p>
+      <div class="xpan" data-li="urn:li:share:7482687025112838144" data-yt="mub2xlBcSxg"></div>
     </div>
     <div class="row">
       <h3>Agents You Love Hackathon</h3>
       <p class="what">2nd place &middot; built Receipts &middot; Frontier Tower</p>
-      <p class="go mono"><a target="_blank" rel="noopener noreferrer" href="https://luma.com/8lez4n99" class="l-luma">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/philip-nisevich_kindness-might-be-the-reason-you-get-fired-activity-7488071563804815361-zxV6" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/4FZ0zYu1J48" class="l-yt">demo</a></p>
+      <p class="go mono"><span class="xcue mono" aria-hidden="true">+</span><a target="_blank" rel="noopener noreferrer" href="https://luma.com/8lez4n99" class="l-luma">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/philip-nisevich_kindness-might-be-the-reason-you-get-fired-activity-7488071563804815361-zxV6" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/4FZ0zYu1J48" class="l-yt">demo</a></p>
+      <div class="xpan" data-li="urn:li:activity:7488071563804815361" data-yt="4FZ0zYu1J48"></div>
     </div>
     <div class="row">
       <h3>Hackstorm AIoT Hackathon</h3>
       <p class="what">2nd place &middot; $3,000 prize &middot; Tuya &middot; Stanford &middot; Berkeley</p>
-      <p class="go mono"><a target="_blank" rel="noopener noreferrer" href="https://luma.com/qin89snk" class="l-luma">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/hackstorm_the-first-hackstorm-ai-iot-hackathon-activity-7416686038967865344-jj9y" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/RF2RE9NM6oc" class="l-yt">demo</a></p>
+      <p class="go mono"><span class="xcue mono" aria-hidden="true">+</span><a target="_blank" rel="noopener noreferrer" href="https://luma.com/qin89snk" class="l-luma">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/hackstorm_the-first-hackstorm-ai-iot-hackathon-activity-7416686038967865344-jj9y" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/RF2RE9NM6oc" class="l-yt">demo</a></p>
+      <div class="xpan" data-li="urn:li:activity:7416686038967865344" data-yt="RF2RE9NM6oc"></div>
     </div>
   </div>
 </section>
@@ -393,7 +366,7 @@ body.locked{overflow:hidden}
     <a target="_blank" rel="noopener noreferrer" href="https://x.com/philipnisevich">x</a>
   </div>
   <div class="credits mono rv">
-    <span>Photographs: <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG">Macro circuit board</a> Ingo Dierking CC BY-SA 4.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg">ESP32 Dev Board</a> Edwiyanto CC BY-SA 4.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Pinecil_USB_C_soldering_iron.jpg">Pinecil soldering iron</a> 4300streetcar CC BY 4.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Portable_AM_FM_radio_inside_macro_0727_01.JPG">Radio inside macro</a> Mhzk1600 CC BY-SA 3.0 &mdash; reference photos, not the actual devices</span>
+    <span>Photographs: <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG">Macro circuit board</a> Ingo Dierking CC BY-SA 4.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg">ESP32 Dev Board</a> Edwiyanto CC BY-SA 4.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Portable_AM_FM_radio_inside_macro_0727_01.JPG">Radio inside macro</a> Mhzk1600 CC BY-SA 3.0 &mdash; reference photos, not the actual devices</span>
     <span>Loader components: <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/User:Evan-Amos">Evan-Amos</a> public domain &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:KL_Motorola_68010_DIP.jpg">Motorola 68010</a> Konstantin Lanzet CC BY-SA 3.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:5mm_Red_LED.jpg">Red LED</a> oomlout CC BY-SA 2.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg">ESP32 board</a> Ubahnverleih CC0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Diode_1N4007.jpg">1N4007 diode</a> Zxelt CC0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:NE555_DIP_%26_SOIC.jpg">NE555</a> Swift.Hg CC BY-SA 3.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg">SG90 servo</a> Suyash Dwivedi CC BY-SA 4.0 &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:400_points_breadboard.jpg">Breadboard</a> oomlout CC BY-SA 2.0</span>
     <span>Liquid cursor effect: Philip&rsquo;s own <a target="_blank" rel="noopener noreferrer" href="https://github.com/philipnisevich/liquid-cursor-reveal">liquid-cursor-reveal</a> &middot; architecture after <a target="_blank" rel="noopener noreferrer" href="https://noth.in">noth.in</a></span>
   </div>
@@ -863,6 +836,7 @@ fetch('a2.json').then(r => r.json()).then(a => {
   setImg('img-iron', a.iron ? D + a.iron : null);
 }).catch(() => { setImg('img-esp', null); setImg('img-iron', null); });
 fetch('radio.b64').then(r => r.text()).then(t => setImg('img-radio', D + t.trim())).catch(() => setImg('img-radio', null));
+fetch('../karl.b64').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
 fetch('pcb.b64').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
 fetch('../map.b64').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
 fetch('../shots.json').then(r => r.json()).then(s => {
@@ -870,6 +844,19 @@ fetch('../shots.json').then(r => r.json()).then(s => {
   setImg('shot-benefy', s['sw-benefy']);
   setImg('shot-synqit', s['sw-synqit']);
 }).catch(() => {});
+
+// ---- honors: tap a hackathon to open its post + demo ----
+document.querySelectorAll('#honors .row').forEach(row => {
+  row.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const open = row.classList.toggle('open');
+    const pan = row.querySelector('.xpan');
+    if (open && pan && !pan.dataset.loaded){
+      pan.dataset.loaded = '1';
+      pan.innerHTML = '<div class="xwrap"><iframe src="https://www.linkedin.com/embed/feed/update/' + pan.dataset.li + '" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy"></iframe><iframe src="https://www.youtube-nocookie.com/embed/' + pan.dataset.yt + '" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube demo" loading="lazy"></iframe></div>';
+    }
+  });
+});
 </script>
 </body>
 </html>
