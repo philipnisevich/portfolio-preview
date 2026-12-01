@@ -159,6 +159,7 @@ body.locked{overflow:hidden}
 .band img{width:100%;height:100%;object-fit:cover}
 .band .cap{position:absolute;left:var(--pad);bottom:18px;color:#eee;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .band .cap a{border-bottom:1px dotted #ccc}
+.band.fade::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:62%;pointer-events:none;background:linear-gradient(to bottom,rgba(12,12,13,0) 0%,rgba(12,12,13,.18) 25%,rgba(12,12,13,.55) 55%,rgba(12,12,13,.86) 80%,#0c0c0d 100%)}
 
 /* i build */
 .build{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,90px);align-items:start}
@@ -357,7 +358,7 @@ body.locked{overflow:hidden}
 </section>
 
 
-<div class="band rv"><img id="img-tahoe" alt="Lake Tahoe from the K2K trail" style="object-position:center 55%"></div>
+<div class="band rv fade"><img id="img-tahoe" alt="Lake Tahoe from the K2K trail" style="object-position:center 55%"></div>
 
 <footer id="contact" class="dark">
   <p class="mono rv">( the door ) &mdash; open to internships and contract work</p>
@@ -857,4 +858,4 @@ document.querySelectorAll('#honors .row').forEach(row => {
 });
 </script>
 </body>
-  </html>
+</html>
