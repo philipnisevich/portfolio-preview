@@ -846,15 +846,15 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 // images from base64 sidecars
 const D = 'data:image/jpeg;base64,';
 function setImg(id, src){ const el = document.getElementById(id); if (!el) return; if (!src){ const f = el.closest('figure,.band'); if (f) f.style.display = 'none'; return; } el.src = src; }
-fetch('a2.json').then(r => r.json()).then(a => {
+fetch('a2.json?v=55').then(r => r.json()).then(a => {
   setImg('img-esp', a.esp ? D + a.esp : null);
   setImg('img-iron', a.iron ? D + a.iron : null);
 }).catch(() => { setImg('img-esp', null); setImg('img-iron', null); });
-fetch('radio.b64').then(r => r.text()).then(t => setImg('img-radio', D + t.trim())).catch(() => setImg('img-radio', null));
-fetch('../karl.b64').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
-fetch('pcb.b64').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
-fetch('../map.b64').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
-fetch('../shots.json').then(r => r.json()).then(s => {
+fetch('nova.b64?v=55').then(r => r.text()).then(t => setImg('img-nova', D + t.trim())).catch(() => setImg('img-nova', null));
+fetch('../karl.b64?v=55').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
+fetch('pcb.b64?v=55').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
+fetch('../map.b64?v=55').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
+fetch('../shots.json?v=55').then(r => r.json()).then(s => {
   setImg('shot-canvas', s['sw-canvas']);
   setImg('shot-benefy', s['sw-benefy']);
   setImg('shot-synqit', s['sw-synqit']);
