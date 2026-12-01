@@ -306,14 +306,14 @@ body.locked{overflow:hidden}
       </div>
     </article>
     <article class="card rv">
-      <figure><img id="img-radio" alt="Radio electronics, macro photograph"></figure>
+      <figure><img id="img-nova" alt="Nova device concept render"></figure>
       <div class="meta">
         <span class="mono">hardware &mdash; ESP32-S3 &middot; C++</span>
-        <h3>MicScribe</h3>
+        <h3>Nova</h3>
         <p class="tip">speech-to-text on a microcontroller</p>
         <p class="d">Push-to-talk speech-to-text running entirely on a microcontroller. Capture, filtering and an HTTPS upload, all on-device. No host helper.</p>
         <a target="_blank" rel="noopener noreferrer" class="lnk mono" href="https://github.com/philipnisevich/mic_esp">github</a>
-        <p class="cap mono">photo: radio innards (reference, not the device) &middot; <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Portable_AM_FM_radio_inside_macro_0727_01.JPG">Mhzk1600, CC BY-SA 3.0</a></p>
+        <p class="cap mono">render: device concept</p>
       </div>
     </article>
   </div>
@@ -850,7 +850,7 @@ fetch('a2.json?v=53').then(r => r.json()).then(a => {
   setImg('img-esp', a.esp ? D + a.esp : null);
   setImg('img-iron', a.iron ? D + a.iron : null);
 }).catch(() => { setImg('img-esp', null); setImg('img-iron', null); });
-fetch('radio.b64?v=53').then(r => r.text()).then(t => setImg('img-radio', D + t.trim())).catch(() => setImg('img-radio', null));
+fetch('nova.b64?v=53').then(r => r.text()).then(t => setImg('img-nova', D + t.trim())).catch(() => setImg('img-nova', null));
 fetch('../karl.b64?v=53').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
 fetch('pcb.b64?v=53').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
 fetch('../map.b64?v=53').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
