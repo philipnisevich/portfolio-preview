@@ -170,7 +170,8 @@ body.locked{overflow:hidden}
 /* footer */
 #contact{padding:18vh var(--pad) 8vh}
 #contact .giant{font-weight:850;font-size:clamp(52px,12vw,200px);letter-spacing:-.035em;line-height:.95}
-#contact .giant a:hover{font-style:italic}
+#contact .giant a{display:inline-block;transform-origin:50% 100%;transform:skewX(0deg);transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
+#contact .giant a:hover{transform:skewX(-11deg);transition-duration:1.4s}
 .clinks{display:flex;gap:26px;flex-wrap:wrap;margin-top:6vh}
 .clinks a{border-bottom:1px solid currentColor;padding-bottom:2px}
 .credits{margin-top:12vh;display:grid;gap:6px;color:#6d6d6a}
