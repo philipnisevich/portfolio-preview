@@ -344,7 +344,7 @@ body.locked{overflow:hidden}
     </div>
     <div class="row">
       <h3>Night Hack</h3>
-      <p class="what">$4,000 win &middot; Founders, Inc. &times; Anthropic &middot; built probe</p>
+      <p class="what">2nd place &middot; $4,000 prize &middot; Founders, Inc. &times; Anthropic &middot; built probe</p>
       <p class="go mono"><span class="xcue mono" aria-hidden="true">+</span><a target="_blank" rel="noopener noreferrer" href="https://luma.com/nighthack" class="l-luma">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/benjamin-nisevich_we-just-won-4000-at-a-founders-inc-hackathon-activity-7522439798247325696-rRzP" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/2N_Cjl8Q5Zw" class="l-yt">demo</a></p>
       <div class="xpan" data-li="urn:li:activity:7522439798247325696" data-yt="2N_Cjl8Q5Zw"></div>
     </div>
@@ -776,7 +776,7 @@ else {
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
   Promise.all([fetch('comps1.json').then(r => r.json()), fetch('comps2.json').then(r => r.json())])
-    .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
+    .then(([a, b]) => { lastIdx = (b && typeof b.last === 'number') ? (a.imgs || []).length + b.last : -1; (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
 
   // P and . rise from their masks
   document.getElementById('lP').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both' });
@@ -784,7 +784,7 @@ else {
 
   const EF = 5000;
   const rM = t => 100 + 400 * (1 - Math.sin(Math.min(t / EF, 1) * Math.PI));
-  let xi = 0, cycleStart = 0, ended = false;
+  let xi = 0, cycleStart = 0, ended = false, lastIdx = -1;
   const tLoad = performance.now();
   function pop(i){
     const im = imgs[i]; if (!im) return;
@@ -807,8 +807,7 @@ else {
       if (t < 1) requestAnimationFrame(cf);
       else {
         lCount.textContent = '000';
-        const last = imgs.length - 1;
-        if (last >= 0 && xi !== last){ const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' }); xi = last; pop(xi); }
+        if (lastIdx >= 0 && lastIdx < imgs.length && xi !== lastIdx){ const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' }); xi = lastIdx; pop(xi); }
         setTimeout(endLoader, 350);
       }
     })();
