@@ -863,15 +863,14 @@ fetch('../shots.json').then(r => r.json()).then(s => {
 }).catch(() => {});
 
 // ---- honors: tap a hackathon to open its post + demo ----
+// embeds are built up front so they load behind the loader screen and are ready on first open
+document.querySelectorAll('#honors .xpan').forEach(pan => {
+  pan.innerHTML = '<div class="xwrap"><iframe src="https://www.linkedin.com/embed/feed/update/' + pan.dataset.li + '" frameborder="0" allowfullscreen title="LinkedIn post"></iframe><iframe src="https://www.youtube-nocookie.com/embed/' + pan.dataset.yt + '" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube demo"></iframe></div>';
+});
 document.querySelectorAll('#honors .row').forEach(row => {
   row.addEventListener('click', e => {
     if (e.target.closest('a')) return;
-    const open = row.classList.toggle('open');
-    const pan = row.querySelector('.xpan');
-    if (open && pan && !pan.dataset.loaded){
-      pan.dataset.loaded = '1';
-      pan.innerHTML = '<div class="xwrap"><iframe src="https://www.linkedin.com/embed/feed/update/' + pan.dataset.li + '" frameborder="0" allowfullscreen title="LinkedIn post" loading="lazy"></iframe><iframe src="https://www.youtube-nocookie.com/embed/' + pan.dataset.yt + '" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube demo" loading="lazy"></iframe></div>';
-    }
+    row.classList.toggle('open');
   });
 });
 </script>
