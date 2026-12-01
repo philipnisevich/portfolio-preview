@@ -51,7 +51,6 @@ body.locked{overflow:hidden}
 .hlinks{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .hlinks a{pointer-events:auto}
 .hlinks a:hover{opacity:.55}
-.hhint{margin-top:6px;opacity:.62}
 
 /* top bar */
 #topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:flex-start;
@@ -80,6 +79,7 @@ body.locked{overflow:hidden}
 .hlabel.bl{bottom:26px;left:var(--pad)}
 .hlabel.br{bottom:26px;right:var(--pad);text-align:right}
 .hlabel .mono{opacity:.62}
+.hlabel,#scrollHint{mix-blend-mode:difference;color:#fff}
 #scrollHint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;pointer-events:none}
 
 /* statement */
@@ -132,6 +132,7 @@ body.locked{overflow:hidden}
 .row .what{font-weight:300;font-size:clamp(14px,1.3vw,18px);opacity:.85}
 .row .go{text-align:right;white-space:nowrap}
 .row .go a{display:inline-block;margin-left:16px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.row .when{display:block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
 .row:hover{background:rgba(127,127,120,.07)}
 
 /* photo band */
@@ -182,10 +183,10 @@ body.locked{overflow:hidden}
     <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false">MENU <svg viewBox="0 0 6 6" fill="currentColor" aria-hidden="true"><rect y="4" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect width="2" height="2"/><rect x="4" width="2" height="2"/></svg></button>
     <nav class="menu-links-w" id="menuLinks">
       <a href="#about"><span>About</span></a>
+      <a href="#work"><span>Work</span></a>
       <a href="#hardware"><span>Hardware</span></a>
       <a href="#software"><span>Software</span></a>
       <a href="#honors"><span>Honors</span></a>
-      <a href="#elsewhere"><span>Elsewhere</span></a>
       <a href="#contact"><span>Contact</span></a>
     </nav>
   </div>
@@ -200,7 +201,6 @@ body.locked{overflow:hidden}
   <div class="hlabel bl hfur"><span style="font-size:13px">Los Gatos, California</span></div>
   <div class="hlabel br hfur">
     <div class="hlinks"><a href="https://github.com/philipnisevich">Github</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/philip-nisevich">Linkedin</a></div>
-    <div class="mono hhint">( move the cursor )</div>
   </div>
   <div id="scrollHint" class="hfur"><span class="mono">&darr;</span></div>
 </section>
@@ -208,7 +208,18 @@ body.locked{overflow:hidden}
 <section id="about" class="rv">
   <p class="mono kick">( the idea )</p>
   <p class="big">Most portfolios show screenshots. <b>I build the things behind them</b> &mdash; agents, boards, and the wiring in between.</p>
-  <p class="sub">Software &amp; embedded systems. Studying electrical engineering through a middle college program at West Valley College while finishing high school. Currently a fellow at Kylon and co-founder of Buzzle. Available for internships and contract work.</p>
+  <p class="sub">Software &amp; embedded systems. Studying electrical engineering through a middle college program at West Valley College while finishing high school. Currently teaching AI embedded systems at Leverage School and co-founding Buzzle. Available for internships and contract work.</p>
+</section>
+
+<section id="work" class="sect" style="padding-top:4vh">
+  <div class="secthead rv"><span class="mono">( work )</span><h2>Where I spend the week</h2></div>
+  <div class="rows rv">
+    <div class="row"><h3>Leverage School<span class="when mono">nov 2026 &mdash; present</span></h3><p class="what">AI embedded systems instructor &mdash; teaching students to build hardware with AI; designed the AI embedded systems &amp; EE curriculum</p><p class="go mono"></p></div>
+    <div class="row"><h3>Buzzle<span class="when mono">apr 2026 &mdash; present</span></h3><p class="what">Co-founder &mdash; classrooms that feel like a game; AI turns any topic into a live multiplayer quiz</p><p class="go mono"><a href="https://playbuzzle.com">playbuzzle.com</a></p></div>
+    <div class="row"><h3>Hackstorm<span class="when mono">jan 2026 &mdash; present</span></h3><p class="what">Host &mdash; planned and hosted the South Bay&rsquo;s largest hardware hackathon, 200+ builders</p><p class="go mono"><a href="https://www.hackstorm.ai/">site</a><a href="https://www.instagram.com/hackstorm.ai/">instagram</a></p></div>
+    <div class="row"><h3>The Graystones<span class="when mono">feb 2024 &mdash; present</span></h3><p class="what">Saxophonist &mdash; founding horn player, 2M+ followers, live shows across California</p><p class="go mono"><a href="https://www.thegraystones.com/">site</a><a href="https://www.instagram.com/thegraystonesmusic/">instagram</a><a href="https://youtube.com/@thegraystonesmusic">youtube</a></p></div>
+    <div class="row"><h3>Kylon<span class="when mono">jul 2026 &mdash; sep 2026</span></h3><p class="what">Fellow &mdash; agent-native workspaces, shipped tools on top of the platform</p><p class="go mono"><a href="https://kylon.io">kylon.io</a></p></div>
+  </div>
 </section>
 
 <section id="hardware" class="dark sect">
@@ -346,15 +357,6 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
-<section id="elsewhere" class="sect" style="padding-top:4vh">
-  <div class="secthead rv"><span class="mono">( elsewhere )</span><h2>Where I spend the week</h2></div>
-  <div class="rows rv">
-    <div class="row"><h3>Kylon</h3><p class="what">Fellow &mdash; agent-native workspaces, shipping tools on top of the platform</p><p class="go mono"><a href="https://kylon.io">kylon.io</a></p></div>
-    <div class="row"><h3>Buzzle</h3><p class="what">Co-founder &mdash; classrooms that feel like a game; AI turns any topic into a live multiplayer quiz</p><p class="go mono"><a href="https://playbuzzle.com">playbuzzle.com</a></p></div>
-    <div class="row"><h3>Hackstorm</h3><p class="what">Host &mdash; ran Hackstorm 2.0, the Bay Area&rsquo;s largest AIoT and robotics hackathon</p><p class="go mono"><a href="https://www.hackstorm.ai/">site</a><a href="https://www.instagram.com/hackstorm.ai/">instagram</a></p></div>
-    <div class="row"><h3>The Graystones</h3><p class="what">Saxophonist &mdash; founding horn player, 1M+ followers, live shows across California</p><p class="go mono"><a href="https://www.thegraystones.com/">site</a><a href="https://www.instagram.com/thegraystonesmusic/">instagram</a><a href="https://youtube.com/@thegraystonesmusic">youtube</a></p></div>
-  </div>
-</section>
 
 <div class="band rv"><img id="img-pcbband" alt="Circuit board, macro photograph">
   <p class="cap mono">up close &middot; <a href="https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG">Ingo Dierking, CC BY-SA 4.0</a></p>
@@ -384,7 +386,7 @@ body.locked{overflow:hidden}
   <div class="credits mono rv">
     <span>Based in Los Gatos, California &middot; email is fastest</span>
     <span>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Macro_circuit_board.JPG">Macro circuit board</a> Ingo Dierking CC BY-SA 4.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg">ESP32 Dev Board</a> Edwiyanto CC BY-SA 4.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:Pinecil_USB_C_soldering_iron.jpg">Pinecil soldering iron</a> 4300streetcar CC BY 4.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:Portable_AM_FM_radio_inside_macro_0727_01.JPG">Radio inside macro</a> Mhzk1600 CC BY-SA 3.0 &mdash; reference photos, not the actual devices</span>
-    <span>Loader components: <a href="https://commons.wikimedia.org/wiki/User:Evan-Amos">Evan-Amos</a> public domain &middot; <a href="https://commons.wikimedia.org/wiki/File:KL_Motorola_68010_DIP.jpg">Motorola 68010</a> Konstantin Lanzet CC BY-SA 3.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:5mm_Red_LED.jpg">Red LED</a> oomlout CC BY-SA 2.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg">ESP32 board</a> Ubahnverleih CC0</span>
+    <span>Loader components: <a href="https://commons.wikimedia.org/wiki/User:Evan-Amos">Evan-Amos</a> public domain &middot; <a href="https://commons.wikimedia.org/wiki/File:KL_Motorola_68010_DIP.jpg">Motorola 68010</a> Konstantin Lanzet CC BY-SA 3.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:5mm_Red_LED.jpg">Red LED</a> oomlout CC BY-SA 2.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:ESP32_Espressif_ESP-WROOM-32_Dev_Board.jpg">ESP32 board</a> Ubahnverleih CC0 &middot; <a href="https://commons.wikimedia.org/wiki/File:Diode_1N4007.jpg">1N4007 diode</a> Zxelt CC0 &middot; <a href="https://commons.wikimedia.org/wiki/File:NE555_DIP_%26_SOIC.jpg">NE555</a> Swift.Hg CC BY-SA 3.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg">SG90 servo</a> Suyash Dwivedi CC BY-SA 4.0 &middot; <a href="https://commons.wikimedia.org/wiki/File:400_points_breadboard.jpg">Breadboard</a> oomlout CC BY-SA 2.0</span>
     <span>Liquid cursor effect: Philip&rsquo;s own <a href="https://github.com/philipnisevich/liquid-cursor-reveal">liquid-cursor-reveal</a> &middot; architecture after <a href="https://noth.in">noth.in</a></span>
   </div>
 </footer>
