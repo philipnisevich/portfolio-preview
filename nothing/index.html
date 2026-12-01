@@ -656,8 +656,16 @@ async function boot(){
       }
     }
     if (pointer.moved){
-      const dx = pointer.x - pointer.px, dy = pointer.y - pointer.py;
-      splat(pointer.x, pointer.y, dx * CONFIG.mouseForce, dy * CONFIG.mouseForce, CONFIG.splatAmount);
+      let dx = pointer.x - pointer.px, dy = pointer.y - pointer.py;
+      const dist = Math.hypot(dx, dy);
+      const MAXF = 0.045;                 // cap force so fast flicks don't tear the dye
+      if (dist > MAXF){ const s = MAXF / dist; dx *= s; dy *= s; }
+      const steps = Math.min(Math.ceil(Math.hypot(dx, dy) / 0.018), 6);
+      for (let i = 1; i <= steps; i++){
+        const t = i / steps;
+        splat(pointer.px + (pointer.x - pointer.px) * t, pointer.py + (pointer.y - pointer.py) * t,
+              dx / steps * CONFIG.mouseForce, dy / steps * CONFIG.mouseForce, CONFIG.splatAmount);
+      }
       pointer.px = pointer.x; pointer.py = pointer.y; pointer.moved = false;
     }
     curlMat.uniforms.uVelocity.value = velocity.read.texture;
@@ -823,7 +831,8 @@ else {
     lGap.animate([{ width: getComputedStyle(lGap).width }, { width: '1rem' }], { duration: 800, easing: P4, fill: 'both', delay: 600 });
     lCount.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'both', delay: 900 });
     setTimeout(() => {
-      loader.animate([{ height: '100vh' }, { height: '0px' }], { duration: 1800, easing: P4, fill: 'both' }).onfinish = finishLoader;
+      loader.style.willChange = 'transform';
+      loader.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }], { duration: 1800, easing: P4, fill: 'both' }).onfinish = finishLoader;
     }, 1400);
   }
   // gap opens, then photos start cycling
