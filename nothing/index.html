@@ -775,7 +775,7 @@ else {
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
   Promise.all([fetch('comps1.json?v=52').then(r => r.json()), fetch('comps2.json?v=52').then(r => r.json())])
-    .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
+    .then(([a, b]) => { lastIdx = (b && typeof b.last === 'number') ? (a.imgs || []).length + b.last : -1; (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
 
   // P and . rise from their masks
   document.getElementById('lP').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both' });
@@ -783,7 +783,7 @@ else {
 
   const EF = 5000;
   const rM = t => 100 + 400 * (1 - Math.sin(Math.min(t / EF, 1) * Math.PI));
-  let xi = 0, cycleStart = 0, ended = false;
+  let xi = 0, cycleStart = 0, ended = false, lastIdx = -1;
   const tLoad = performance.now();
   function pop(i){
     const im = imgs[i]; if (!im) return;
@@ -806,6 +806,7 @@ else {
       if (t < 1) requestAnimationFrame(cf);
       else {
         lCount.textContent = '000';
+        if (lastIdx >= 0 && lastIdx < imgs.length && xi !== lastIdx){ const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' }); xi = lastIdx; pop(xi); }
         setTimeout(endLoader, 350);
       }
     })();
