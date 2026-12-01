@@ -408,7 +408,7 @@ async function boot(){
 
   const CONFIG = { simResolution:256, dyeResolution:512, dt:0.016, pressureIterations:20, curl:0,
     velocityDissipation:0.962, densityDissipation:0.988, mouseForce:5900, splatRadius:0.001,
-    splatAmount:1.0, revealSize:3.9, edgeSoftness:0.5, edgeWidth:0.01 };
+    splatAmount:1.0, revealSize:3.9, edgeSoftness:0.5, edgeWidth:0.035 };
 
   const VERT = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
   const ADVECT_FRAG = `precision highp float; varying vec2 vUv; uniform sampler2D uVelocity; uniform sampler2D uSource; uniform vec2 texelSize; uniform float dt; uniform float dissipation; uniform float bfecc;
@@ -658,9 +658,9 @@ async function boot(){
     if (pointer.moved){
       let dx = pointer.x - pointer.px, dy = pointer.y - pointer.py;
       const dist = Math.hypot(dx, dy);
-      const MAXF = 0.045;                 // cap force so fast flicks don't tear the dye
+      const MAXF = 0.02;                  // cap force so fast flicks don't tear the dye
       if (dist > MAXF){ const s = MAXF / dist; dx *= s; dy *= s; }
-      const steps = Math.min(Math.ceil(Math.hypot(dx, dy) / 0.018), 6);
+      const steps = Math.min(Math.ceil(Math.hypot(dx, dy) / 0.01), 8);
       for (let i = 1; i <= steps; i++){
         const t = i / steps;
         splat(pointer.px + (pointer.x - pointer.px) * t, pointer.py + (pointer.y - pointer.py) * t,
