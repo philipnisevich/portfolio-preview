@@ -396,7 +396,7 @@ async function boot(){
     Promise.all([document.fonts.load('800 100px "Rubik"'), document.fonts.load('500 100px "Inter Tight"')]).then(()=>document.fonts.ready),
     new Promise(r=>setTimeout(r,4000))
   ]);
-  const pcbB64 = (await (await fetch('pcb.b64')).text()).trim();
+  const pcbB64 = (await (await fetch('pcb.b64?v=52')).text()).trim();
   const pcb = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src='data:image/jpeg;base64,'+pcbB64; });
 
   const CONFIG = { simResolution:256, dyeResolution:512, dt:0.016, pressureIterations:20, curl:0,
@@ -775,8 +775,8 @@ else {
   const P4 = 'cubic-bezier(0.77,0,0.18,1)', BK = 'cubic-bezier(0.34,1.45,0.64,1)';
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
-  Promise.all([fetch('comps1.json').then(r => r.json()), fetch('comps2.json').then(r => r.json())])
-    .then(([a, b]) => { lastIdx = (b && typeof b.last === 'number') ? (a.imgs || []).length + b.last : -1; (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
+  Promise.all([fetch('comps1.json?v=52').then(r => r.json()), fetch('comps2.json?v=52').then(r => r.json())])
+    .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
 
   // P and . rise from their masks
   document.getElementById('lP').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both' });
@@ -784,7 +784,7 @@ else {
 
   const EF = 5000;
   const rM = t => 100 + 400 * (1 - Math.sin(Math.min(t / EF, 1) * Math.PI));
-  let xi = 0, cycleStart = 0, ended = false, lastIdx = -1;
+  let xi = 0, cycleStart = 0, ended = false;
   const tLoad = performance.now();
   function pop(i){
     const im = imgs[i]; if (!im) return;
@@ -807,7 +807,6 @@ else {
       if (t < 1) requestAnimationFrame(cf);
       else {
         lCount.textContent = '000';
-        if (lastIdx >= 0 && lastIdx < imgs.length && xi !== lastIdx){ const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' }); xi = lastIdx; pop(xi); }
         setTimeout(endLoader, 350);
       }
     })();
@@ -847,15 +846,15 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 // images from base64 sidecars
 const D = 'data:image/jpeg;base64,';
 function setImg(id, src){ const el = document.getElementById(id); if (!el) return; if (!src){ const f = el.closest('figure,.band'); if (f) f.style.display = 'none'; return; } el.src = src; }
-fetch('a2.json').then(r => r.json()).then(a => {
+fetch('a2.json?v=52').then(r => r.json()).then(a => {
   setImg('img-esp', a.esp ? D + a.esp : null);
   setImg('img-iron', a.iron ? D + a.iron : null);
 }).catch(() => { setImg('img-esp', null); setImg('img-iron', null); });
-fetch('radio.b64').then(r => r.text()).then(t => setImg('img-radio', D + t.trim())).catch(() => setImg('img-radio', null));
-fetch('../karl.b64').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
-fetch('pcb.b64').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
-fetch('../map.b64').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
-fetch('../shots.json').then(r => r.json()).then(s => {
+fetch('radio.b64?v=52').then(r => r.text()).then(t => setImg('img-radio', D + t.trim())).catch(() => setImg('img-radio', null));
+fetch('../karl.b64?v=52').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
+fetch('pcb.b64?v=52').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
+fetch('../map.b64?v=52').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
+fetch('../shots.json?v=52').then(r => r.json()).then(s => {
   setImg('shot-canvas', s['sw-canvas']);
   setImg('shot-benefy', s['sw-benefy']);
   setImg('shot-synqit', s['sw-synqit']);
