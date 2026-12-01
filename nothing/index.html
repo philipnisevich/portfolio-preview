@@ -783,14 +783,14 @@ else {
 
   const EF = 5000;
   const rM = t => 100 + 400 * (1 - Math.sin(Math.min(t / EF, 1) * Math.PI));
-  let xi = 0, cycleStart = 0, ended = false, lastIdx = -1;
+  let xi = 0, cycleStart = 0, ended = false, lastIdx = -1, pinned = false;
   const tLoad = performance.now();
   function pop(i){
     const im = imgs[i]; if (!im) return;
     im.animate([{ opacity: 0, transform: 'scale(.8) rotate(-3deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }], { duration: 320, easing: BK, fill: 'both' });
   }
   function cycle(){
-    if (ended) return;
+    if (ended || pinned) return;
     const el = performance.now() - cycleStart;
     const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' });
     xi = (xi + 1) % imgs.length; pop(xi);
@@ -806,7 +806,7 @@ else {
       if (t < 1) requestAnimationFrame(cf);
       else {
         lCount.textContent = '000';
-        if (lastIdx >= 0 && lastIdx < imgs.length && xi !== lastIdx){ const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' }); xi = lastIdx; pop(xi); }
+        if (lastIdx >= 0 && lastIdx < imgs.length && xi !== lastIdx){ const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' }); xi = lastIdx; pinned = true; pop(xi); }
         setTimeout(endLoader, 350);
       }
     })();
