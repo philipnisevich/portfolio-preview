@@ -341,7 +341,7 @@ body.locked{overflow:hidden}
       <div class="xpan" data-li="urn:li:activity:7416686038967865344" data-yt="RF2RE9NM6oc"></div>
     </div>
     <div class="row">
-      <h3>Make Something Agents Want <span style="color:#ff6600">YC</span> Hackathon</h3>
+      <h3>Make Something Agents Want <span style="color:#ff6600;font-family:'Times New Roman',Times,'Liberation Serif',Georgia,serif;font-weight:400;font-size:1.12em;letter-spacing:-.01em;line-height:1">YC</span> Hackathon</h3>
       <p class="what">1st place &middot; Inkbox track &middot; top-10 demo finalist &middot; built milo</p>
       <p class="go mono"><span class="xcue mono" aria-hidden="true">+</span><a target="_blank" rel="noopener noreferrer" href="https://events.ycombinator.com/MakeSomethingAgentsWant" class="l-yc">event</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/posts/philip-nisevich_we-just-won-a-yc-hackathon-heres-what-we-activity-7518040586659045376-FL3f" class="l-li">post</a><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/wWEtdaw54q8" class="l-yt">demo</a></p>
       <div class="xpan" data-li="urn:li:activity:7518040586659045376" data-yt="wWEtdaw54q8"></div>
@@ -355,6 +355,8 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
+
+<div class="band rv"><img id="img-tahoe" alt="Lake Tahoe from the K2K trail" style="object-position:center 55%"></div>
 
 <footer id="contact" class="dark">
   <p class="mono rv">( the door ) &mdash; open to internships and contract work</p>
@@ -833,6 +835,7 @@ fetch('a2.json?v=57').then(r => r.json()).then(a => {
 fetch('nova.b64?v=57').then(r => r.text()).then(t => setImg('img-nova', D + t.trim())).catch(() => setImg('img-nova', null));
 fetch('../karl.b64?v=57').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
 fetch('pcb.b64?v=57').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
+fetch('tahoe.b64?v=1').then(r => r.text()).then(t => setImg('img-tahoe', D + t.trim())).catch(() => setImg('img-tahoe', null));
 fetch('../map.b64?v=57').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
 fetch('../shots.json?v=57').then(r => r.json()).then(s => {
   setImg('shot-canvas', s['sw-canvas']);
