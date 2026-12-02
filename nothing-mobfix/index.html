@@ -760,6 +760,7 @@ function finishLoader(){
   window.dispatchEvent(new Event('loader-done'));
 }
 const played = (() => { try { return sessionStorage.getItem('pn:loader-played') === '1'; } catch (e) { return false; } })();
+const isSafariUA = /^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent);
 if (played || reduceMotion || isMobileView){ finishLoader(); }
 else {
   try { sessionStorage.setItem('pn:loader-played', '1'); } catch (e) {}
@@ -769,7 +770,7 @@ else {
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
   let imgsReady = false;
-  if (!isMobileView){
+  if (!isMobileView && !isSafariUA){
     Promise.all([fetch('../nothing/comps1.json?v=57').then(r => r.json()), fetch('../nothing/comps2.json?v=57').then(r => r.json())])
       .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg);
         Promise.all(imgs.map(im => im.decode().catch(() => {}))).then(() => { imgsReady = true; });
@@ -827,8 +828,8 @@ else {
       loader.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }], { duration: m ? 900 : 1800, easing: P4, fill: 'both' }).onfinish = finishLoader;
     }, m ? 300 : 1400);
   }
-  if (isMobileView){
-    lCount.style.display = 'none';
+  if (isMobileView || isSafariUA){
+    if (isMobileView) lCount.style.display = 'none'; else startCounter();
     setTimeout(endLoader, EF);
   } else {
     // gap opens, then photos start cycling
