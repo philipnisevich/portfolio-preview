@@ -699,6 +699,7 @@ boot().catch(e => { console.error(e); fail(); });
 </script>
 
 <script>
+const isMobileView = window.matchMedia('(max-width: 991px)').matches;
 // ---- smooth scroll: same Lenis setup as the karl landing page ----
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis = null;
