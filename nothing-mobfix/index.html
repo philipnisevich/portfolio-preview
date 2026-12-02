@@ -768,9 +768,12 @@ else {
   const P4 = 'cubic-bezier(0.77,0,0.18,1)', BK = 'cubic-bezier(0.34,1.45,0.64,1)';
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
+  let imgsReady = false;
   if (!isMobileView){
     Promise.all([fetch('../nothing/comps1.json?v=57').then(r => r.json()), fetch('../nothing/comps2.json?v=57').then(r => r.json())])
-      .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg); }).catch(() => {});
+      .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg);
+        Promise.all(imgs.map(im => im.decode().catch(() => {}))).then(() => { imgsReady = true; });
+      }).catch(() => {});
   }
 
   // P and . rise from their masks
@@ -804,8 +807,8 @@ else {
     })();
   }
   function startCycle(){
-    if (imgs.length === 0){
-      if (performance.now() - tLoad > 3500){ endLoader(); return; }
+    if (!imgsReady){
+      if (performance.now() - tLoad > 6000){ endLoader(); return; }
       setTimeout(startCycle, 150); return;
     }
     pop(0); cycleStart = performance.now();
