@@ -696,7 +696,7 @@ async function boot(){
   setRun(true);
 }
 
-boot().catch(e => { console.error(e); fail(); });
+if (isMobileView){ if (window.__loaderDone) boot().catch(e => { console.error(e); fail(); }); else window.addEventListener('loader-done', () => boot().catch(e => { console.error(e); fail(); }), { once: true }); } else boot().catch(e => { console.error(e); fail(); });
 </script>
 
 <script>
@@ -761,8 +761,7 @@ function finishLoader(){
   window.dispatchEvent(new Event('loader-done'));
 }
 const played = (() => { try { return sessionStorage.getItem('pn:loader-played') === '1'; } catch (e) { return false; } })();
-const isSafariUA = /^((?!chrome|chromium|crios|android|edg).)*safari/i.test(navigator.userAgent);
-if (played || reduceMotion || isMobileView){ finishLoader(); }
+if (played || reduceMotion){ finishLoader(); }
 else {
   try { sessionStorage.setItem('pn:loader-played', '1'); } catch (e) {}
   document.body.classList.add('locked');
@@ -771,18 +770,16 @@ else {
   const imgs = [];
   function addImg(src){ if (!src) return; const im = new Image(); im.alt = ''; im.src = src; imgs.push(im); lGap.appendChild(im); }
   let imgsReady = false;
-  if (!isMobileView && !isSafariUA){
-    Promise.all([fetch('../nothing/comps1.json?v=57').then(r => r.json()), fetch('../nothing/comps2.json?v=57').then(r => r.json())])
+  Promise.all([fetch('../nothing/comps1.json?v=57').then(r => r.json()), fetch('../nothing/comps2.json?v=57').then(r => r.json())])
       .then(([a, b]) => { (a.imgs || []).concat(b.imgs || []).forEach(addImg);
         Promise.all(imgs.map(im => im.decode().catch(() => {}))).then(() => { imgsReady = true; });
       }).catch(() => {});
-  }
 
   // P and . rise from their masks
   document.getElementById('lP').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both' });
   document.getElementById('lDot').animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 1000, easing: P4, fill: 'both', delay: 120 });
 
-  const EF = isMobileView ? 1800 : 5000;
+  const EF = 5000;
   const rM = t => 100 + 400 * (1 - Math.sin(Math.min(t / EF, 1) * Math.PI));
   let xi = 0, cycleStart = 0, ended = false;
   const tLoad = performance.now();
@@ -794,7 +791,7 @@ else {
     if (ended) return;
     const el = performance.now() - cycleStart;
     if (el >= EF){ endLoader(); return; }
-    const cur = imgs[xi]; if (cur) cur.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, fill: 'both' });
+    const cur = imgs[xi]; if (cur){ cur.getAnimations().forEach(a => a.cancel()); cur.style.opacity = '0'; }
     xi = (xi + 1) % imgs.length; pop(xi);
     setTimeout(cycle, rM(el));
   }
@@ -822,23 +819,18 @@ else {
     const m = isMobileView;
     const cur = imgs[xi];
     if (cur) cur.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { duration: 600, easing: P4, fill: 'both', delay: 400 });
-    if (!m) lGap.animate([{ width: getComputedStyle(lGap).width }, { width: '1rem' }], { duration: 800, easing: P4, fill: 'both', delay: 600 });
+    lGap.animate([{ width: getComputedStyle(lGap).width }, { width: '1rem' }], { duration: 800, easing: P4, fill: 'both', delay: 600 });
     lCount.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'both', delay: m ? 200 : 900 });
     setTimeout(() => {
       loader.style.willChange = 'transform';
       loader.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }], { duration: m ? 900 : 1800, easing: P4, fill: 'both' }).onfinish = finishLoader;
     }, m ? 300 : 1400);
   }
-  if (isMobileView || isSafariUA){
-    if (isMobileView) lCount.style.display = 'none'; else startCounter();
-    setTimeout(endLoader, EF);
-  } else {
-    // gap opens, then photos start cycling
-    setTimeout(() => {
-      lGap.animate([{ width: '1rem' }, { width: '16rem' }], { duration: 1200, easing: P4, fill: 'both' });
-    }, 1000);
-    setTimeout(startCycle, 1500);
-  }
+  // gap opens, then photos start cycling
+  setTimeout(() => {
+    lGap.animate([{ width: '1rem' }, { width: isMobileView ? '10rem' : '16rem' }], { duration: 1200, easing: P4, fill: 'both' });
+  }, 1000);
+  setTimeout(startCycle, 1500);
 }
 
 // reveal on scroll
