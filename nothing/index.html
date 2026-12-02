@@ -88,8 +88,12 @@ body.locked{overflow:hidden}
 /* statement */
 #about{padding:16vh var(--pad) 14vh}
 .kick{margin-bottom:4vh}
-.big{font-weight:300;font-size:clamp(30px,5.2vw,80px);line-height:1.06;letter-spacing:-.022em;max-width:20ch}
+.big{font-weight:300;font-size:clamp(26px,4.2vw,62px);line-height:1.08;letter-spacing:-.022em;max-width:20ch}
 .big b{font-weight:600}
+.aboutwrap{display:flex;gap:clamp(28px,4.5vw,72px);align-items:center}
+.aboutxt{flex:1;min-width:0}
+.biofig{flex:0 0 clamp(220px,26vw,340px);margin:0;overflow:hidden;border-radius:6px;aspect-ratio:4/5;background:#e7e5df}
+.biofig img{width:100%;height:100%;object-fit:cover;display:block}
 .sub{max-width:52ch;margin-top:5vh;font-size:clamp(15px,1.4vw,19px);line-height:1.55;font-weight:400;color:#3c3c3a}
 
 /* dark sections */
@@ -183,6 +187,8 @@ body.locked{overflow:hidden}
   .row{grid-template-columns:1fr;gap:6px}
   .row .go{text-align:left}
   .row .go a{margin:0 14px 0 0}
+  .aboutwrap{flex-direction:column-reverse;align-items:flex-start}
+  .biofig{flex:0 0 auto;width:min(64vw,300px);margin-top:6vh}
 }
 </style>
 </head>
@@ -226,10 +232,15 @@ body.locked{overflow:hidden}
 </section>
 
 <section id="about" class="rv">
-  <p class="mono kick">( the idea )</p>
-  <p class="big">&ldquo;Software eventually works. <b>Hardware eventually fails.</b>&rdquo;</p>
-  <p class="mono" style="margin-top:3vh;color:#6f6f6c">&mdash; Michael Hartung</p>
-  <p class="sub">Software &amp; embedded systems. Studying electrical engineering through a middle college program at West Valley College while finishing high school. Currently teaching AI embedded systems at Leverage School and co-founding Buzzle. Would love to chat.</p>
+  <div class="aboutwrap">
+    <div class="aboutxt">
+      <p class="mono kick">( the idea )</p>
+      <p class="big">&ldquo;Software eventually works. <b>Hardware eventually fails.</b>&rdquo;</p>
+      <p class="mono" style="margin-top:3vh;color:#6f6f6c">&mdash; Michael Hartung</p>
+      <p class="sub">Software &amp; embedded systems. Studying electrical engineering through a middle college program at West Valley College while finishing high school. Currently teaching AI embedded systems at Leverage School and co-founding Buzzle. Lets Chat.</p>
+    </div>
+    <figure class="biofig"><img id="img-bio" alt="Philip in Zagreb"></figure>
+  </div>
 </section>
 
 <section id="work" class="sect" style="padding-top:4vh">
@@ -362,7 +373,7 @@ body.locked{overflow:hidden}
 <div class="band rv fade"><img id="img-tahoe" alt="Lake Tahoe from the K2K trail" style="object-position:center 55%"></div>
 
 <footer id="contact" class="dark">
-  <p class="mono rv">( the door ) &mdash; would love to chat</p>
+  <p class="mono rv">( the door ) &mdash; Lets Chat</p>
   <p class="giant rv"><a href="mailto:philipnisevich@gmail.com">Say hi.</a></p>
   <div class="clinks mono rv">
     <a href="mailto:philipnisevich@gmail.com">email</a>
@@ -838,6 +849,7 @@ fetch('a2.json?v=57').then(r => r.json()).then(a => {
 fetch('nova.b64?v=57').then(r => r.text()).then(t => setImg('img-nova', D + t.trim())).catch(() => setImg('img-nova', null));
 fetch('../karl.b64?v=57').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
 fetch('pcb.b64?v=57').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
+fetch('bio.b64?v=1').then(r => r.text()).then(t => setImg('img-bio', D + t.trim())).catch(() => setImg('img-bio', null));
 fetch('tahoe.b64?v=1').then(r => r.text()).then(t => setImg('img-tahoe', D + t.trim())).catch(() => setImg('img-tahoe', null));
 fetch('../map.b64?v=57').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
 fetch('../shots.json?v=57').then(r => r.json()).then(s => {
