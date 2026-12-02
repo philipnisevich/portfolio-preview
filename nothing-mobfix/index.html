@@ -760,7 +760,7 @@ function finishLoader(){
   window.dispatchEvent(new Event('loader-done'));
 }
 const played = (() => { try { return sessionStorage.getItem('pn:loader-played') === '1'; } catch (e) { return false; } })();
-if (played || reduceMotion){ finishLoader(); }
+if (played || reduceMotion || isMobileView){ finishLoader(); }
 else {
   try { sessionStorage.setItem('pn:loader-played', '1'); } catch (e) {}
   document.body.classList.add('locked');
