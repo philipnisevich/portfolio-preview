@@ -849,7 +849,7 @@ fetch('a2.json?v=57').then(r => r.json()).then(a => {
 fetch('nova.b64?v=57').then(r => r.text()).then(t => setImg('img-nova', D + t.trim())).catch(() => setImg('img-nova', null));
 fetch('../karl.b64?v=57').then(r => r.text()).then(t => setImg('shot-karl', D + t.trim())).catch(() => setImg('shot-karl', null));
 fetch('pcb.b64?v=57').then(r => r.text()).then(t => setImg('img-pcbband', D + t.trim())).catch(() => setImg('img-pcbband', null));
-fetch('bio.b64?v=1').then(r => r.text()).then(t => setImg('img-bio', D + t.trim())).catch(() => setImg('img-bio', null));
+fetch('bio.b64?v=2').then(r => r.text()).then(t => setImg('img-bio', D + t.trim())).catch(() => setImg('img-bio', null));
 fetch('tahoe.b64?v=1').then(r => r.text()).then(t => setImg('img-tahoe', D + t.trim())).catch(() => setImg('img-tahoe', null));
 fetch('../map.b64?v=57').then(r => r.text()).then(t => setImg('img-caltrain', D + t.trim())).catch(() => setImg('img-caltrain', null));
 fetch('../shots.json?v=57').then(r => r.json()).then(s => {
