@@ -201,7 +201,7 @@ body.locked{overflow:hidden}
 #projects{padding:0}
 #projects .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
 #projects .secthead{padding:12vh var(--pad) 0;margin-bottom:0}
-.car-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;perspective:1500px;perspective-origin:50% 42%}
+.car-wrap{position:relative;flex:1;transform:translateY(-3vh);display:flex;align-items:center;justify-content:center;perspective:1500px;perspective-origin:50% 42%}
 .ring{position:relative;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .rcard{position:absolute;left:50%;top:50%;width:var(--cw);margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-0.375);aspect-ratio:4/3;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#1a1a1c;border:1px solid #262628;transition:opacity .5s ease,filter .5s ease;opacity:.38;filter:saturate(.75) brightness(.55)}
 .rcard.on{opacity:1;filter:none}
@@ -213,7 +213,7 @@ body.locked{overflow:hidden}
 .rcard:nth-child(5){transform:rotateY(240deg) translateZ(var(--cr))}
 .rcard:nth-child(6){transform:rotateY(300deg) translateZ(var(--cr))}
 :root{--cw:clamp(230px,30vw,330px);--cr:calc(var(--cw)*1.18)}
-.car-meta{position:absolute;left:0;right:0;bottom:7vh;text-align:center;pointer-events:none}
+.car-meta{position:absolute;left:0;right:0;bottom:5vh;text-align:center;pointer-events:none}
 .car-meta .inner{display:inline-block;text-align:left;pointer-events:auto;transition:opacity .25s ease,transform .25s ease}
 .car-meta .inner.swap{opacity:0;transform:translateY(8px)}
 .car-meta .mono{font-size:12px;letter-spacing:.08em;color:#8a8a87}
